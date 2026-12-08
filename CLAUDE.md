@@ -8,12 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-Package manager is **yarn** (npm is blocked via `engines`).
+Package manager is **pnpm** (other package managers are blocked via `only-allow` in `preinstall`).
 
-- `yarn dev` — run dev server on **port 7514**
-- `yarn build` / `yarn start` — production build / serve
-- `yarn lint` / `yarn lint:fix` — ESLint (also runs on `pre-commit` via Husky)
-- `yarn write:posts` — dev server with `next-remote-watch` on `src/content/posts`, for live-reloading while writing Markdown
+- `pnpm dev` — run dev server on **port 7514**
+- `pnpm build` / `pnpm start` — production build / serve
+- `pnpm lint` / `pnpm lint:fix` — ESLint (also runs on `pre-commit` via Husky)
+- `pnpm write:posts` — dev server with `next-remote-watch` on `src/content/posts`, for live-reloading while writing Markdown
 
 There is no test suite.
 
@@ -49,6 +49,6 @@ Path alias `@/*` → `src/*`.
 ## Conventions
 
 - Prettier: **no semicolons**, single quotes, trailing commas (`all`), `printWidth` 80, `arrowParens: avoid`.
-- ESLint enforces ordered/alphabetized imports with `newlines-between` groups (builtin → external → internal → parent → sibling → index → object → type). Run `yarn lint:fix` to auto-sort before committing.
+- ESLint enforces ordered/alphabetized imports with `newlines-between` groups (builtin → external → internal → parent → sibling → index → object → type). Run `pnpm lint:fix` to auto-sort before committing.
 - To add a post: create `src/content/posts/ko/<id>.md` (required) and optionally `src/content/posts/en/<id>.md` with matching frontmatter.
 - To add a portfolio project: create `src/content/portfolio/ko/<id>.md` (required, optional `en/<id>.md`) with frontmatter `title`, `summary`, `category` (`web` | `app` | `etc`), optional `image` (put files in `public/images/portfolio/`), `links` (`[{ label, url }]`), `date` (sort key). Loaded by `src/lib/portfolio.ts`; empty categories are hidden on `/portfolio`, and items without `image` get a text tile.
