@@ -2,6 +2,8 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // 같은 Wi-Fi의 폰에서 dev 서버(LAN IP)로 접속할 때 dev 리소스 차단으로 하이드레이션이 안 되는 문제 방지
+  allowedDevOrigins: ['192.168.*.*'],
   images: {
     qualities: [20, 40, 60, 80, 100],
   },
