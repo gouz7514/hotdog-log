@@ -121,8 +121,6 @@ docker build . (-t tag) (-f dockerfile-name)
 
 This allows users to access the nginx container through port 8080, and the nginx container can connect to the django container through port 8000.
 
-***
-
 ### ECS cluster - Fargate vs EC2
 
 Before pushing the built images to ECR, we need to create a cluster suitable for our purpose.
@@ -133,8 +131,6 @@ EC2 delivers higher efficiency in systems with predictable and stable CPU usage,
 Since Inpock Link frequently scales and usually has relatively low workloads, we ultimately chose Fargate, which allows us to use low-level CPU units (0.25).
 
 Now it's time to push the created images to ECR!
-
-***
 
 ### Uploading images to repository (feat. M1)
 

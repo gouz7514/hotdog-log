@@ -20,7 +20,6 @@ In this post, I want to explore `Redux`, which is one of the most popular librar
 > - Understand how redux works.
 > - Learn how to use redux better.
 
----
 ## What is Redux?
 Redux refers to a pattern and library for managing and updating application state using events called "actions".
 

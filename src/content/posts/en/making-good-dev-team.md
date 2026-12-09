@@ -30,8 +30,6 @@ During the first meeting with some familiar colleagues and new colleagues, every
 
 > **I want to build a development team that anyone would want to work for.**
 
----
-
 ## A Development Team We Want to Work For
 
 What kind of development team do you want to work for? Or what kind of company do you want to work for?
@@ -100,8 +98,6 @@ Looking back, I think I was able to work happily when I directly faced complex a
 
 > Let's be proud first. Then something will come of it.
 
----
-
 ## Building a Development Team
 
 ### GEEKS
@@ -133,8 +129,6 @@ Ultimately, we're steadily completing our own CoC to create code that anyone can
 
 Until the day I can post the development documentation I created in job postings...!
 
----
-
 ## What Kind of Developer Do I Want to Become
 
 At the reunion with fellow developers, there was one piece of advice I gave.
@@ -148,14 +142,10 @@ I want to grow into a developer who thinks day and night on their own to find in
 Also, I want to become a developer with both volume and density.
 Not just increasing years of experience, but becoming a developer who can help others by being interested in various domains and trends. Based on this density, I want to grow in the future into a developer who creates my own services regardless of space and time constraints.
 
----
-
 ## Conclusion
 
 Since it wasn't technical content, I spent several days writing and deleting repeatedly before finally finishing.
 Like a fellow developer said that you can see the person through their writing, I'm determined to become a better developer through better writing.
-
----
 
 ### Referenced Articles
 

@@ -14,8 +14,6 @@ date: '2024-08-6 01:00:00'
 > - Typescript 블로그 번역을 통해 넓은 Typescript 세계를 이해하고 더 섹시한 Typescript 개발자가 되는 것을 목표로 합니다.
 > - 번역 과정에서 추가 학습이 필요한 내용이 있더라도 번역 글에는 최대한 포함하지 않으려고 노력했습니다.
 
----
-
 ## Inferred Type Predicates
 
 타입스크립트는 변수의 타입이 코드 내에서 어떻게 변하는지 추적하는 과정을 거친다.
@@ -164,7 +162,6 @@ const nums: (number | null)[] = [1, 2, 3, null, 5].filter(x => x !== null);
 nums.push(null);  // ok in all versions
 ```
 
----
 ## Control Flow Narrowing for Constant Indexed Access
 > 한국어로 번역하면 "상수 인덱스 접근에 대한 제어 흐름 좁히기.."가 될 것 같다.  
 > 즉, 상수를 index로 사용해 접근할 때 타입을 점차 좁혀나가는 것을 의미한다.
@@ -180,7 +177,6 @@ function f1(obj: Record<string, unknown>, key: string) {
 ```
 위 코드에서 `obj` 와 `key` 는 변경되지 않기 때문에 typescript는 `typeof` 를 통해 체크를 한 뒤 `obj[key]`의 타입을 `string`으로 좁힐 수 있다.
 
----
 ## JSDoc `@import` 태그
 자바스크립트 파일 내에서 오로지 타입 체크를 위해 무언가를 import 하는 것은 정말 귀찮은 작업이다.  
 특정 타입이 필요할지라도 런타임에 없다면 사용할 수도 없다.  
@@ -267,7 +263,6 @@ function doSomething(myValue) {
 }
 ```
 
----
 ## Regular Expression Syntax Checking
 지금까지 Typescript는 코드 내에 있는 많은 정규식들을 생략해왔다.  
 정규식은 기술적으로 다른 문법을 가지고 있으며, 굳이 Typescript가 이런 정규식들을 자바스크립트의 초기 버전으로 컴파일할 필요가 없었기 때문이다.  
@@ -310,7 +305,6 @@ let myRegex = /@typedef \{import\((?<importPath>.+)\)\.(?<importedEntity>[a-zA-Z
 
 위와 같은 체크 과정은 정규 표현식 리터럴에 대해서만 한정된다. `new RegExp`로 선언하는 경우 해당 문자열에 대해 체크하지 않는다.
 
----
 ## Support for New ECMAScript `Set` Methods
 Typescript 5.5는 ECMAScript에 새롭게 등장한 `Set` 타입을 포함한다.
 
@@ -319,7 +313,6 @@ Typescript 5.5는 ECMAScript에 새롭게 등장한 `Set` 타입을 포함한다
 
 (자세한 내용은 [원문 코드](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/#support-for-new-ecmascript-set-methods) 참고)
 
----
 ## Isolated Declarations
 Decliratino files (`.d.ts` 파일들)는Typescript에게 특정 라이브러리와 모듈의 형태를 설명해준다.  
 이 파일들은 라이브러리의 타입 정의를 포함함과 동시에 함수 바디와 같은 상세한 실행 내용 등은 포함하지 않는다.  
@@ -330,7 +323,6 @@ Typescript 컴파일러와 API는 declaration files 들을 생성하는 역할�
 
 [상세한 내용은 원문에서..](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/#isolated-declarations)
 
----
 ## The `${configDir}` Template variable for Configuration Files
 베이스가 되는 `tsconfig.json` 파일을 생성하고 이를 여러 코드베이스에서 재사용하는 경우는 매우 흔하다. `extends` 키워드를 사용해 이를 가능하게 한다
 
@@ -379,7 +371,6 @@ Typescript 컴파일러와 API는 declaration files 들을 생성하는 역할�
 
 위 파일을 extend해서 사용하면, 경로들이 원하는 `tsconfig.json`에 대해 상대적이 될 것이다.  이를 통해 configuration file을 공유하고 여러 프로젝트에서 더 용이하게 관리할 수 있게 된다.
 
----
 ## Consulting `package.json` Dependencies for Declaration Files Generation
 Typescript에서는 아래와 같은 에러가 종종 발생한다.
 ```
@@ -393,7 +384,6 @@ Typescript 5.5에서는 이러한 경우에 더 관대해져서, 오류가 발�
 
 - [관련 이슈](https://github.com/microsoft/TypeScript/issues/42873), [관련 PR](https://github.com/microsoft/TypeScript/pull/58176)
 
----
 ## Editor and Watch-Mode Reliability Improvements
 Typescript는 `--watch`  모드와 코드 에디터 integration이 더 신뢰성 있도록 몇가지 새로운 기능을 추가하고 기존 로직을 수정했다. 이는 TSServer 혹은 editor의 재시작 현상을 덜 발생시킬 것이다.
 
@@ -420,7 +410,6 @@ auto import는 더 이상 프로젝트 reference 설정에서 종속 프로젝�
 
 [PR에서 더 자세한 정보 알아보기](https://github.com/microsoft/TypeScript/pull/55955)
 
----
 ## Performance and Size Optimizations
 ### Monomorphized Objects in Language Service and Public API
 Typescript 5.0에서, `Node` 및 `Symbol` 객체가 일관된 properties들과 초기화 순서를 가지도록 했다. 이를 통해 다양한 작업에서 다형성이 줄어들어, 런타임에서 properties를 더 빠르게 가져올 수 있다.
@@ -496,7 +485,6 @@ Typescript가 object literal과 같은 표현식의 문맥적 타입을 요청�
 
 Typescript 5.5에서는 [이러한 계산의 대부분을 한 번만 캐시하여 Typescript가 object literal의 모든 속성에 대해 재계산할 필요가 없도록 했다.](https://github.com/microsoft/TypeScript/pull/58372) 이 최적화 덕분에 Typescript 컴파일러 자체를 컴파일하는데 250ms가 단축되었다.
 
----
 ## Easier API Consumption from ECMAScript Modules
 이전에는 Node.js에서 ECMAScript 모듈을 작성할 때, named import는 Typescript 패키지에서 사용할 수 없었다.
 ```typescript
@@ -510,7 +498,6 @@ ts.default.createSourceFile // ✅ works - but ugh!
 
 이는 [cjs-module-lexer](https://github.com/guybedford/es-module-lexer)가 Typescript가 생성한 CommonJS 코드를 해석하지 못했기 때문이다. 이 문제가 해결되어 이제 사용자는 Node.js의 ECMAScript 모듈에서 Typescript npm 패키지로부터 named import를 사용할 수 있다.
 
----
 ## The `transpileDeclaration` API
 Typescript의 API는 `transpileModule`이라는 함수를 제공한다. 이 함수는 하나의 Typescript 파일을 쉽게 컴파일할 수 있도록 설계되었다. 그러나 전체 프로그램에 대한 접근 권한이 없기 때문에, 코드가 `isolateModules` 옵션에서 오류를 일으키는 경우 올바른 결과값을 만들어내지 못할 수 있다.
 
@@ -520,7 +507,6 @@ Typescript 5.5에서는 `transpileDeclaration`이라는 새로운 비슷한 API�
 
 더 자세한 정보는 [PR에서 확인](https://github.com/microsoft/TypeScript/pull/58261)
 
----
 ## Notable Behavioral Changes
 이 섹션은 업그레이드로 인해 변경된, 이해하고 알고 있어야 할 변경사항에 대해 다룬다. deprecation, removal 혹은 새로운 제한 사항이 될 수도 있으며, 기능적으로 개선된 버그 수정이 포함될 수 있지만, 이는 새로운 오류를 야기해 기존 빌드에 영향을 미칠 수도 있다.
 ### Disabling Features Deprecated in Typescript 5.0

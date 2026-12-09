@@ -8,8 +8,6 @@ date: '2022-01-26 00:00:03'
 This post covers testing in the deployed server environment and server management through CDK.
 If you're curious about the previous content, please refer to [Part 1](https://hakjae.dev/en/blog/use-ecs-with-docker-part-1) and [Part 2](https://hakjae.dev/en/blog/use-ecs-with-docker-part-2)!
 
-***
-
 ### Stress test
 
 We confirmed that stress tests in the local environment, reproduced similar to actual request volumes, proceeded without problems.
@@ -24,8 +22,6 @@ In the second attempt, we proceeded with default settings without separate alloc
 ![stress test result](https://miro.medium.com/max/870/1*_-UE23dv74HUJqkJvL05rw.png)
 
 As a result, we couldn't find any meaningful differences, so we proceeded without separate settings.
-
-***
 
 ### AWS CDK
 

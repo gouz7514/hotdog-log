@@ -21,7 +21,6 @@ This post is the first one, recording **switching from styled-components to emot
 
 > **This post is written based on nextjs 13.2 version using page router.**
 
----
 ## Why Switch Styling Tools?
 Previously, I had applied `styled-components` to my website.
 While studying `nextjs`, I applied the easy-to-use `styled-components`, but as I worked on side projects, there were [various difficulties](https://velog.io/@gouz7514/how-to-use-nextjs-13-properly#styled-components), and I decided to switch to try new technology as well.

@@ -9,8 +9,6 @@ date: '2023-12-12 16:00:00'
 > - Understand the process of State updates.
 > - Understand the useState hook.
 
----
-
 ## State
 As we learned in the previous post, React composes UI through components.
 Components sometimes need to change what's on the screen as a result of interaction. In this case, they need to `remember` things like the current input value, current image, etc. React calls this kind of component-specific memory **State**.

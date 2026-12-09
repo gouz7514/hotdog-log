@@ -14,8 +14,6 @@ Starting with this post, I want to leave traces of my exploration and contemplat
 > - Let's understand what React is
 > - Let's learn about React's core concepts
 
----
-
 ## What is React?
 > **The library for web and native user interfaces**
 

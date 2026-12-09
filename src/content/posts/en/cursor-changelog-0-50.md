@@ -16,8 +16,6 @@ While I'm not without fear that AI might replace me, more than that, **I want to
 This post is a simple translation and understanding of the cursor 0.50 version changelog that my company started using as a paid service. Including myself, fellow developers are also going back and forth with cursor, oscillating between "it works well" vs "it's stupid," so I want to use it better.
 
 - [Original Link - Cursor 0.50 changelog](https://www.cursor.com/changelog/0-50)
----
-
 ### Simpler, unified pricing
 
 A unified pricing policy has been launched to prevent user confusion.

@@ -304,7 +304,6 @@ const { open } = useSpecificModal()
 
 기술적으로 어마어마한 작업을 진행하지 않았음에도 코드의 가독성이 훨씬 올라가고, 누가 봐도 이해할 수 있는 코드가 된 것을 확인할 수 있었어요. 이후 새로운 모달의 작성에 있어서도 `Modal` 컴포넌트와 `useOverlay` 훅을 활용해 이전보다 훨씬 빠른 속도로 개발을 할 수 있었답니다.
 
----
 ## 마치며
 현재 리팩토링된 모달 코드는 하나의 레포지토리에서만 활용하고 있는데요, 여기서 더 나아가 디자이너 그리고 동료 FE 개발자와 긴밀한 소통을 통해 **디자인 시스템에 모달과 훅의 포함을 검토**하고 있는 단계에요.
 
@@ -312,7 +311,6 @@ const { open } = useSpecificModal()
 
 이번 리팩토링을 통해 더 React스러운 코드를 작성하는 법, 기존의 내 코드를 넘어선 더 나은 코드를 작성하는 법에 대해 터득할 수 있었어요. 앞으로도, 꾸준한 고민을 통해 다양한 “불편함”을 해결해 나가고자 합니다.
 
----
 ### 참고한 글들
 - [Declarative React, and Inversion of Control](https://blog.mathpresso.com/declarative-react-and-inversion-of-control-7b95f3fbddf5)
 - [React docs - Reacting to Input with State : How declarative UI compares to imperative](https://react.dev/learn/reacting-to-input-with-state)

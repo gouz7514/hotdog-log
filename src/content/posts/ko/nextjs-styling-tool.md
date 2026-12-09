@@ -21,7 +21,6 @@ date: '2023-11-27 23:00:00'
 
 > **해당 포스팅은 page router를 사용하는 nextjs 13.2 버전을 기준으로 작성된 글입니다.**
 
----
 ## 왜 스타일링 도구를 교체하는가?
 기존에는 웹사이트에 `styled-components`를 적용한 상태였다.
 `nextjs`를 공부하면서 바로 사용하기 쉬운 `styled-components`를 적용해놨는데 사이드 프로젝트를 진행하다보니 [여러 애로사항들](https://velog.io/@gouz7514/how-to-use-nextjs-13-properly#styled-components)도 존재했고 새로운 기술도 활용할겸 교체를 결정했다.

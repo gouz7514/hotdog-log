@@ -13,7 +13,6 @@ Through this process, I was able to improve our business logic, and I'd like to 
 > - Utilizing the `sendBeacon` method
 > - Understanding what `OPTIONS` requests are and how to skip them
 
----
 ## Event Collection
 The InpockLink I'm currently developing is a link-in-bio service where users can add any links they want and share them. Thanks to the ability to manage many links at once, many users are adding our links to their Instagram bio links.
 

@@ -16,7 +16,6 @@ So, in this post, I want to record what I learned while building this blog.
 > - This post was written using markdown. If you're curious about the original file, please check [here](https://github.com/gouz7514/hotdog-log/blob/main/src/content/posts/nextjs-markdown-blog.md)!
 > - This is the first post written on this blog, not cross-posted from [Velog](https://velog.io/@gouz7514).
 
----
 ## Intro
 The biggest motivation for planning my own website was to complete my own development blog where I could freely record and style content. Since I was using `next.js`, I initially considered creating a `page.tsx` for each page, but the volume would become too huge and I thought "Do I really need to do it this way...?".
 
@@ -218,7 +217,6 @@ By applying this command as follows, I was able to create my own blog where mark
 }
 ```
 
----
 ## Conclusion
 It seemed overwhelming at first not knowing how to build it, but by referring to the official documentation and React's official documentation and code, I was able to create my own markdown blog without too much difficulty!
 

@@ -11,8 +11,6 @@ As a result, we often experienced slowdowns in service speed when traffic surged
 
 This post is about the `server state caching` project that I was in charge of.
 
----
-
 ### Goal
 The goal of this project was to prevent unnecessary API requests through server state caching and improve service speed. While we fetch information from the server on initial access, if that information hasn't changed afterward, we aim to provide users with better UX by utilizing cached information without making server requests - this was our top priority.
 

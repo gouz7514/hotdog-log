@@ -14,8 +14,6 @@ date: '2023-12-11 18:00:00'
 > - 리액트가 무엇인지 알아보자
 > - 리액트의 핵심 개념에 대해 알아보자
 
----
-
 ## 리액트란?
 > **The library for web and native user interfaces**
 

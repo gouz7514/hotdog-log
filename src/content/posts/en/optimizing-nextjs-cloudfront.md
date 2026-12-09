@@ -23,7 +23,6 @@ Realizing this could turn into a real disaster, I immediately jumped into normal
 > - Let's learn about AWS CF caching
 > - Let's learn about Next.js public paths and caching
 
----
 ## 0. Diagnosing the Current Situation
 First, to identify exactly which CF was incurring the most costs, I created a CloudWatch dashboard that gave me a bird's-eye view of all production CFs, which included:
 - Nuxt static asset CF (pre-migration)
@@ -172,7 +171,6 @@ Through these optimization efforts, we **completely resolved the cost spike issu
 
 More importantly, we **built a dashboard** to monitor all client-side CFs, which I now check first thing every morning.
 
----
 ## 3. Conclusion
 Of course, there are still many problems to solve:
 - Lightening bundles through design system optimization

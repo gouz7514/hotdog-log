@@ -20,8 +20,6 @@ AI가 나를 대체할 수 있겠다 하는 두려움도 없진 않지만, 그�
 이번 글은 회사에서 유료로 사용하게 된 cursor의 0.50 버전 changelog를 간단하게 번역하고 이해한 글이다. 나를 포함해 동료 개발자들도 cursor와 투닥투닥하며 “일 잘하네” vs “멍청하네”를 오락가락하는 상황이라 좀 더 잘 써보고자 함도 있다.
 
 - [원문 링크 - Cursor 0.50 changelog](https://www.cursor.com/changelog/0-50)
----
-
 ### Simpler, unified pricing
 
 사용자들의 혼동을 방지하기 위해 통합된 요금 정책이 출시되었다.

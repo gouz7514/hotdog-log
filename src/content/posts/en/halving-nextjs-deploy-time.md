@@ -20,7 +20,6 @@ To solve this problem quickly, I decided to start by reducing the deployment tim
 > - Discusses Next.js's standalone option
 > - Addresses considerations in Docker and ECS environments
 
----
 ## 0. Diagnose current situation
 The first action needed is to understand the current architecture and deployment pipeline.
 
@@ -200,8 +199,6 @@ I modified the Dockerfile, which was previously configured with only a single st
 
 This allowed me to include only the resources needed for actual runtime in the final image, building much lighter Docker images.
 
----
-
 ## Conclusion
 
 By introducing Yarn PnP and Next.js's standalone option, we achieved the following results:
@@ -218,7 +215,6 @@ This was an opportunity to go beyond simply developing features and think more d
 
 In terms of results, being able to contribute to the entire team's productivity improvement through dramatic reduction in deployment time was a very rewarding opportunity.
 
----
 ### References
 - [node_modules로부터 우리를 구원해 줄 Yarn Berry](https://toss.tech/article/node-modules-and-yarn-berry)
 - [Yarn official documentation](https://yarnpkg.com/)

@@ -20,7 +20,6 @@ date: '2025-08-10 23:00:00'
 > - Next.js의 standalone 옵션에 대해 다루고 있어요
 > - Docker와 ECS 환경에서의 고민에 대해 다루고 있어요
 
----
 ## 0. 현재 상황 진단
 가장 먼저 해야 할 액션은 현재 아키텍쳐와 배포 파이프라인에 대해 파악하는 것.
 
@@ -200,8 +199,6 @@ Next.js의 차세대 빌드 시스템인 [Turbopack 문서](https://nextjs.org/d
 
 이를 통해 실제 런타임에 필요한 리소스를 최종 이미지에 포함시켜 훨씬 가벼운 Docker 이미지를 빌드할 수 있었어요
 
----
-
 ## 결론
 
 Yarn PnP와 Next.js의 stnadalone 옵션을 도입해 다음과 같은 결과를 달성했습니다.
@@ -218,7 +215,6 @@ Yarn PnP와 Next.js의 stnadalone 옵션을 도입해 다음과 같은 결과를
 
 결과에 있어서도 배포 시간의 획기적인 단축을 통해 팀 전체의 생산성 향상에 기여할 수 있게 되어 큰 보람을 느낀 기회였습니다.
 
----
 ### 참고한 자료들
 - [node_modules로부터 우리를 구원해 줄 Yarn Berry](https://toss.tech/article/node-modules-and-yarn-berry)
 - [Yarn 공식 문서](https://yarnpkg.com/)

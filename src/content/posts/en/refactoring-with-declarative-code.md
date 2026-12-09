@@ -304,7 +304,6 @@ const { open } = useSpecificModal()
 
 Even though I didn't perform any technically tremendous work, I could confirm that the code's readability improved significantly and became code that anyone could understand. For writing new modals afterward, I was able to develop much faster than before using the `Modal` component and `useOverlay` hook.
 
----
 ## Conclusion
 The currently refactored modal code is only being used in one repository, but going further, I'm at the stage of **reviewing the inclusion of modals and hooks in the design system** through close communication with designers and fellow FE developers.
 
@@ -312,7 +311,6 @@ Also, rather than stopping refactoring here, I plan to continue thinking about w
 
 Through this refactoring, I was able to learn how to write more React-like code and how to write better code that goes beyond my existing code. Going forward, I want to continue solving various "discomforts" through consistent thinking.
 
----
 ### References
 - [Declarative React, and Inversion of Control](https://blog.mathpresso.com/declarative-react-and-inversion-of-control-7b95f3fbddf5)
 - [React docs - Reacting to Input with State : How declarative UI compares to imperative](https://react.dev/learn/reacting-to-input-with-state)

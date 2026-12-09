@@ -14,8 +14,6 @@ After reading a [post](https://www.linkedin.com/posts/soohwan-cho-60468a19b_wwdc
 > - The goal is to understand the broader TypeScript world and become a sexier TypeScript developer through TypeScript blog translation.
 > - I tried not to include content that requires additional learning in the translation article as much as possible during the translation process.
 
----
-
 ## Inferred Type Predicates
 
 TypeScript goes through the process of tracking how variable types change within code.
@@ -164,7 +162,6 @@ const nums: (number | null)[] = [1, 2, 3, null, 5].filter(x => x !== null);
 nums.push(null);  // ok in all versions
 ```
 
----
 ## Control Flow Narrowing for Constant Indexed Access
 > In Korean, this would translate to "상수 인덱스 접근에 대한 제어 흐름 좁히기".  
 > This means progressively narrowing types when accessing using constants as indexes.
@@ -180,7 +177,6 @@ function f1(obj: Record<string, unknown>, key: string) {
 ```
 In the above code, since `obj` and `key` don't change, TypeScript can narrow the type of `obj[key]` to `string` after checking with `typeof`.
 
----
 ## JSDoc `@import` Tag
 Importing something solely for type checking in JavaScript files is a really annoying task.  
 Even if you need specific types, you can't use them if they don't exist at runtime.  
@@ -267,7 +263,6 @@ function doSomething(myValue) {
 }
 ```
 
----
 ## Regular Expression Syntax Checking
 Until now, TypeScript has ignored many regular expressions within code.  
 Regular expressions technically have different syntax, and there was no need for TypeScript to compile these regular expressions to earlier versions of JavaScript.  
@@ -310,7 +305,6 @@ The same applies to regular expression flags (like i, g).
 
 The above checking process is limited to regular expression literals. It doesn't check strings declared with `new RegExp`.
 
----
 ## Support for New ECMAScript `Set` Methods
 TypeScript 5.5 includes new `Set` types introduced in ECMAScript.
 
@@ -319,7 +313,6 @@ Methods like `isSubsetOf`, `isSupersetOf`, `isDisjointFrom` turn a `Set` into a 
 
 (For detailed information, refer to the [original code](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/#support-for-new-ecmascript-set-methods))
 
----
 ## Isolated Declarations
 Declaration files (`.d.ts` files) describe the shape of specific libraries and modules to TypeScript.  
 These files contain type definitions for libraries while not including detailed execution content like function bodies.  
@@ -330,7 +323,6 @@ The TypeScript compiler and API have been responsible for generating declaration
 
 [For detailed information, see the original text...](https://devblogs.microsoft.com/typescript/announcing-typescript-5-5/#isolated-declarations)
 
----
 ## The `${configDir}` Template variable for Configuration Files
 It's very common to create base `tsconfig.json` files and reuse them across multiple codebases. The `extends` keyword makes this possible.
 
@@ -379,7 +371,6 @@ When `${configDir}` is used in specific path fields, the variable is replaced at
 
 When extending and using the above file, the paths will be relative to the desired `tsconfig.json`. This allows for easier sharing and management of configuration files across multiple projects.
 
----
 ## Consulting `package.json` Dependencies for Declaration Files Generation
 TypeScript often produces errors like:
 ```
@@ -393,7 +384,6 @@ TypeScript 5.5 is more lenient in these cases, so errors won't occur.
 
 - [Related issue](https://github.com/microsoft/TypeScript/issues/42873), [Related PR](https://github.com/microsoft/TypeScript/pull/58176)
 
----
 ## Editor and Watch-Mode Reliability Improvements
 TypeScript has added several new features and modified existing logic to make `--watch` mode and code editor integration more reliable. This will reduce the occurrence of TSServer or editor restarts.
 
@@ -420,7 +410,6 @@ Auto imports no longer require at least one explicit import to a dependent proje
 
 [Learn more details in the PR](https://github.com/microsoft/TypeScript/pull/55955)
 
----
 ## Performance and Size Optimizations
 ### Monomorphized Objects in Language Service and Public API
 In TypeScript 5.0, `Node` and `Symbol` objects were made to have consistent properties and initialization order. This reduced polymorphism in various operations, allowing properties to be retrieved faster at runtime.
@@ -498,7 +487,6 @@ When TypeScript requests the contextual type of expressions like object literals
 
 In TypeScript 5.5, [we cached most of these computations so TypeScript doesn't need to recalculate for every property of the object literal](https://github.com/microsoft/TypeScript/pull/58372). Thanks to this optimization, compiling the TypeScript compiler itself was reduced by 250ms.
 
----
 ## Easier API Consumption from ECMAScript Modules
 Previously, when writing ECMAScript modules in Node.js, named imports weren't available from the TypeScript package.
 ```typescript
@@ -512,7 +500,6 @@ ts.default.createSourceFile // ✅ works - but ugh!
 
 This was because [cjs-module-lexer](https://github.com/guybedford/es-module-lexer) couldn't parse the CommonJS code generated by TypeScript. This issue has been resolved, and users can now use named imports from the TypeScript npm package in Node.js ECMAScript modules.
 
----
 ## The `transpileDeclaration` API
 TypeScript's API provides a function called `transpileModule`. This function is designed to easily compile a single TypeScript file. However, since it doesn't have access to the entire program, it may not produce correct results if the code causes errors in the `isolateModules` option.
 
@@ -522,7 +509,6 @@ If desired, this function can be used to parallelize declaration generation acro
 
 For more information, see [the PR](https://github.com/microsoft/TypeScript/pull/58261)
 
----
 ## Notable Behavioral Changes
 This section covers changes that should be understood and known due to upgrades. These may be deprecations, removals, or new restrictions, and may include functionally improved bug fixes that could cause new errors affecting existing builds.
 

@@ -7,7 +7,6 @@ date: '2024-10-27 21:00:00'
 **TL;DR**
 - Learn about the simple operating principles of each package manager.
 - Understand the advantages and disadvantages of each package manager.
----
 ## What is a Package Manager?
 Before learning about package managers, let's first understand what a package is.
 
@@ -145,13 +144,11 @@ PnP records dependencies in a `.pnp.cjs` file and directly loads packages in mem
 ```
 By specifying packages and versions as above and not using node_modules, it further improved the speed of the Link stage.
 
----
 ## Conclusion
 This way, I briefly covered what package managers are, what problems each package manager solves, and even PnP.
 What I felt while writing this article is that ultimately, the most important point in studying is focusing on **what problems this technology solves** makes understanding the technology much faster.
 I think if I think once more about what problems this technology solves and what problems I can solve using this technology, I can grow into a better developer. It was difficult but very rewarding study!
 
----
 ### Referenced Articles
 - [toss tech - Past, Present, and Future of Package Managers](https://toss.tech/article/lightning-talks-package-manager)
 - [toss tech - Yarn Berry That Will Save Us From node_modules](https://toss.tech/article/node-modules-and-yarn-berry)  

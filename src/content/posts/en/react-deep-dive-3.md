@@ -8,7 +8,6 @@ date: '2023-12-19 16:00:00'
 Through the posts so far, I've learned about React's core concepts and basic principles.
 In this post, I want to organize various advanced concepts based on these basic concepts.
 
----
 ## Fragment
 In React, components must return only one root element.
 To prevent unnecessary elements like `<div>` from being rendered, you can use `Fragment`.

@@ -10,7 +10,6 @@ date: '2023-11-27 23:00:01'
 I'm studying React day and night to build my React fundamentals by reading through the React official documentation.
 While diligently going back and forth between the [original](https://react.dev/) and [Korean translation](https://ko.react.dev/), I discovered typos and minor errors, so I decided to contribute to the React documentation while studying.
 
----
 ## 🥶 How do you even do that..
 When looking at job postings, you often see companies looking for developers with **experience contributing to open source**.
 

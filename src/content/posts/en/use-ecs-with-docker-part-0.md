@@ -12,8 +12,6 @@ If you're considering using various AWS stacks or thinking about building a bett
 
 This post is a more detailed version of an article published on [AB-Z's medium](https://medium.com/ab-z). For key decisions and trial-and-error processes, please refer to [this link](https://medium.com/ab-z/%EA%B8%89%EA%B2%A9%ED%95%98%EA%B2%8C-%EC%A6%9D%EA%B0%80%ED%95%98%EB%8A%94-%ED%8A%B8%EB%9E%98%ED%94%BD-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%8C%80%EB%B9%84%ED%95%A0%EA%B9%8C-d92f2fbf2130) 😃
 
-***
-
 ### Introduction
 
 This project was conducted in the **Inpock Link** service environment, one of the services provided by [AB-Z](https://www.notion.so/inpock/ABZ-8ecc728639d94704b7b25ef8e770b117).

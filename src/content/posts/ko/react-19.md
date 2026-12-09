@@ -6,7 +6,6 @@ date: '2024-06-01 19:00:00'
 ---
 > 이 글은 React Team이 24년 4월 25일에 작성한 [React 19 RC](https://react.dev/blog/2024/04/25/react-19)를 나름대로 정리하고 번역한 글입니다.
 
----
 # 새롭게 등장하는 것
 ## Actions
 React에서는 데이터를 변경하고 이에 대한 응답을 기반으로 상태를 업데이트하는 것이 일반적이다.
@@ -256,8 +255,6 @@ Server Actions는 서버에서 실행되는 비동기 함수를 클라이언트 
 Server Action이 `use server` 로 선언되어 있으면, 프레임워크는 자동으로 서버 함수에 대한 reference를 생성해 클라이언트 컴포넌트에 전달한다. 이 함수가 클라이언트에서 호출될 때, React는 함수를 실행하기 위해 서버에 요청을 보내고 결과를 반환한다.
 
 > **`use Server`는 서버 컴포넌트가 아닌 Server Actions를 위한 directive이다.**
-
----
 
 # 개선사항들
 ## `ref`를 prop으로 사용

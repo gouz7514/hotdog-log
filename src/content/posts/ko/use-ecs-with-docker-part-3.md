@@ -6,7 +6,6 @@ date: '2022-01-26 00:00:03'
 ---
 본 글에서는 배포된 서버 환경에서의 테스트 그리고 CDK를 통한 서버 관리에 대해서 다룹니다.
 앞선 내용이 궁금하시다면 [1부](https://hakjae.dev/blog/use-ecs-with-docker-part-1), [2부](https://hakjae.dev/blog/use-ecs-with-docker-part-2)를 참고하세요!
-***
 ### Stress test
 실제 request 수와 비슷하게 재현한 로컬 환경에서의 스트레스 테스트도 문제 없이 진행되는 것을 확인할 수 있었습니다.
 ![attempt 1](https://miro.medium.com/max/1400/1*W17ivnvXjR87mWvI1jDx_A.png)
@@ -18,7 +17,6 @@ date: '2022-01-26 00:00:03'
 
 ![stress test result](https://miro.medium.com/max/870/1*_-UE23dv74HUJqkJvL05rw.png)
 그 결과 유의미한 차이를 찾지 못해 별도의 설정을 하지 않고 진행했습니다.
-***
 ### AWS CDK
 이렇게 배포는 성공적으로 마무리되었지만 이런 복잡한 과정을 매번 반복하기에는 물리적인 한계가 존재했습니다.
 이런 과정을 코드를 통해 한번에 관리할 수 있도록 해주는 기능이 바로 [AWS CDK](https://aws.amazon.com/ko/cdk/)입니다.

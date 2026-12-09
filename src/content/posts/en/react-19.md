@@ -6,7 +6,6 @@ date: '2024-06-01 19:00:00'
 ---
 > This article is my own summary and translation of [React 19 RC](https://react.dev/blog/2024/04/25/react-19) written by the React Team on April 25, 2024.
 
----
 # What's New
 ## Actions
 In React, it's common to change data and update state based on the response.
@@ -256,8 +255,6 @@ Server Actions allow Client Components to call async functions executed on the s
 When a Server Action is defined with the `"use server"` directive, your framework will automatically create a reference to the server function and pass that reference to the Client Component. When that function is called on the client, React will send a request to the server to execute the function and return the result.
 
 > **`use server` is a directive for Server Actions, not Server Components.**
-
----
 
 # Improvements
 ## `ref` as a prop

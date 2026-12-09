@@ -8,14 +8,12 @@ date: '2022-01-26 00:00:02'
 [1부](https://hakjae.dev/blog/use-ecs-with-docker-part-1)에서 설명했듯 저희는 AWS의 fargate를 ECS와 연동해 사용하기로 결정했습니다.
 
 2부에서는 클러스터, 태스크를 만들고 나아가 Security Group, Subnet 등의 설정까지 마치도록 하겠습니다. 
-***
 ### Cluster
 AWS의 ECS에서 클러스터를 생성합니다. 콘솔을 통한다면 다음과 같이 fargate가 기본으로 설정되어 있는 것을 확인할 수 있습니다.
 ![AWS cluster 생성하기](https://images.velog.io/images/gouz7514/post/c2758030-3924-42b0-9573-cc64a5392d98/image.png)
 
 클러스터의 이름을 설정하고, VPC와 서브넷을 지정할 수 있습니다. 새로운 VPC를 만드는 것이 훨씬 간편하고 추후 관리에도 편리하지만, 저희는 기존 VPC 내에 사용하는 리소스들과도 연결을 해야했기 때문에 새로운 VPC를 생성하지 않고 기존 VPC를 지정해 생성했습니다.
 ![AWS cluster 생성](https://images.velog.io/images/gouz7514/post/f244e04c-155f-4dc8-8bab-fcf9e6006752/image.png)
-***
 ### Task definition
 태스크를 생성합니다.
 ![AWS task 생성하기](https://images.velog.io/images/gouz7514/post/b1c6beee-9f62-4ea4-9a52-b070d3889f82/image.png)
@@ -27,7 +25,6 @@ CPU의 경우 .25 ~ 4 중 선택할 수 있으며 각 CPU와 조합할 수 있�
 
 nginx와 djnago를 같이 사용하는 경우 nginx에 많은 cpu를 부여할 필요가 없다고 설명하는 링크를 찾을 수 있었으나 유의미한 자료를 찾지 못해 저희는 따로 용량을 부여하지는 않았습니다. 이에 대한 자세한 내용은 후술하도록 하겠습니다.
 ![AWS task 생성하기 - 2](https://images.velog.io/images/gouz7514/post/27c79b3b-6810-4a9c-beba-d233eac495a5/image.png)
-***
 ### Security group
 ECS 서비스의 생성에 앞서, Security group과 Subnet을 먼저 생성해 주어야 합니다.
 
@@ -43,7 +40,6 @@ AWS의 설명에 의하면, Security group은 inbound/outbound 트래픽을 컨�
 반대로 **ECS 서비스의 경우, 인터넷으로부터 로드밸런서를 통하지 않고 들어오는 다이렉트 요청을 허락하지 않는 새로운 security group이 필요**합니다. 또한 DB로 사용하는 Redis와 소통할 수 있는 포트를 열어줘야 합니다.
 
 성공적으로 security group을 생성했다면 이제 subnet을 생성하러 가보실까요?
-***
 ### Subnet
 Fargate Task가 동작할 ECS 서비스는 안정성을 위해 최소 2개 이상의 subnet을 필요로 합니다.
 [stackoverflow - Why I should configure a AWS ECS Service with two or more Subnets? ](https://stackoverflow.com/questions/62971888/why-i-should-configure-a-aws-ecs-service-with-two-or-more-subnets)
@@ -62,12 +58,10 @@ VPC 내에 아직 할당되지 않은 큰 범위의 CIDR을 추가해주고, 새
 
 서비스를 위해 필요한 2개의 subnet을 생성한 후에는, load balancer에 필요한 subnet을 생성해 줍니다. 각 AZ마다 하나씩, 총 3개를 생성해 지정해 진행했습니다.
 
-***
 ### Route53
 Route53은 AWS가 제공하는 클라우드 DNS 웹 서비스입니다.
 상위 요소인 도메인, 하위 요소인 레코드로 구성되며 하나의 도메인 안에 여러 개의 레코드를 가질 수 있습니다.
 연결을 하고자 하는 도메인 안에 레코드를 생성한 뒤 `레코드 편집`을 통해 로드 밸런서의 IP 주소를 라우팅 대상으로 설정할 수 있습니다.
-***
 ### Codedeploy
 새로운 deploy를 실행하는 경우 먼저 애플리케이션을 생성한 뒤 생성된 애플리케이션 안에서 배포 그룹을 생성해야 deploy를 진행할 수 있습니다.
 ![AWS Codedeploy](https://images.velog.io/images/gouz7514/post/a47bfa21-351a-4186-a721-9f416e9e4a1c/image.png)

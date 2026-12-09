@@ -9,8 +9,6 @@ As explained in [Part 1](https://hakjae.dev/en/blog/use-ecs-with-docker-part-1),
 
 In Part 2, we'll create clusters and tasks, and proceed to configure Security Groups, Subnets, and more.
 
-***
-
 ### Cluster
 
 Create a cluster in AWS ECS. Through the console, you can see that Fargate is set as the default.
@@ -20,8 +18,6 @@ Create a cluster in AWS ECS. Through the console, you can see that Fargate is se
 You can set the cluster name and specify VPC and subnets. While creating a new VPC would be much more convenient and easier to manage later, we didn't create a new VPC because we needed to connect with resources we were already using within the existing VPC.
 
 ![Creating AWS cluster](https://images.velog.io/images/gouz7514/post/f244e04c-155f-4dc8-8bab-fcf9e6006752/image.png)
-
-***
 
 ### Task definition
 
@@ -37,8 +33,6 @@ For CPU, you can choose from .25 to 4, and you can specify memory that can be co
 While we found links explaining that nginx doesn't need much CPU when used with Django, we couldn't find significant data, so we didn't assign separate capacities. We'll discuss this in detail later.
 
 ![Creating AWS task - 2](https://images.velog.io/images/gouz7514/post/27c79b3b-6810-4a9c-beba-d233eac495a5/image.png)
-
-***
 
 ### Security group
 
@@ -56,8 +50,6 @@ We'll use an Application Load Balancer, and **the load balancer needs a security
 Conversely, **the ECS service needs a new security group that doesn't allow direct requests from the internet that bypass the load balancer**. We also need to open ports for communication with Redis, which we use as our database.
 
 Once you've successfully created the security groups, shall we move on to creating subnets?
-
-***
 
 ### Subnet
 
@@ -80,15 +72,11 @@ Add a large range CIDR that hasn't been allocated within the VPC yet, then appro
 
 After creating the 2 subnets needed for the service, create subnets needed for the load balancer. We created and specified one for each AZ, totaling 3.
 
-***
-
 ### Route53
 
 Route53 is a cloud DNS web service provided by AWS.
 It consists of domains as higher elements and records as lower elements, and one domain can have multiple records.
 After creating a record within the domain you want to connect, you can set the load balancer's IP address as the routing target through `Edit record`.
-
-***
 
 ### CodeDeploy
 

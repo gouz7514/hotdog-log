@@ -27,7 +27,6 @@ With the goal of "having all services collect logs through a single logger," I s
 > Design structured log messages and
 > implement a shared logger that all services can use with minimal overhead.
 
----
 ## 1. Choosing a Library
 Before diving into the implementation, I chose a logging library.
 I wanted to build a logger that works both in the browser and server-side, so I compared four libraries commonly mentioned in the JS ecosystem.
