@@ -1,6 +1,7 @@
 import { PostList } from '@/components/Molecule'
 import { pageMetadata } from '@/lib/metadata'
 import { getAllPostData } from '@/lib/posts'
+import { groupPostsBySeries } from '@/lib/series'
 import { toLocale } from '@/lib/translations'
 
 export async function generateMetadata({
@@ -15,7 +16,10 @@ export default async function Posts({ params }: PageProps<'/[locale]/post'>) {
 
   return (
     <div className="page-container mb-10 text-[0.9rem] sm:text-base">
-      <PostList posts={getAllPostData(locale)} locale={locale} />
+      <PostList
+        items={groupPostsBySeries(getAllPostData(locale))}
+        locale={locale}
+      />
     </div>
   )
 }

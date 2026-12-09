@@ -5,6 +5,7 @@
     "works": "I made"
   },
   "posts": {
+    "series": "Series",
     "readMore": "Read more",
     "prev": "Previous",
     "next": "Next"

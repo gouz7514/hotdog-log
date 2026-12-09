@@ -1,10 +1,11 @@
 import fs from 'fs'
 import path from 'path'
 
-import { PostNavigation } from '@/components/Molecule'
+import { PostNavigation, SeriesNavigation } from '@/components/Molecule'
 import { MarkdownLayout } from '@/components/Template'
 import { pageMetadata } from '@/lib/metadata'
 import { getAllPostData, getPostData } from '@/lib/posts'
+import { getSeriesPosts } from '@/lib/series'
 import { locales, toLocale } from '@/lib/translations'
 
 export const dynamicParams = false
@@ -49,6 +50,16 @@ export default async function Post({
     <MarkdownLayout
       title={post.title}
       date={post.date}
+      header={
+        post.series && (
+          <SeriesNavigation
+            name={post.series}
+            posts={getSeriesPosts(posts, post.series)}
+            currentId={id}
+            locale={locale}
+          />
+        )
+      }
       footer={
         <PostNavigation
           prev={posts[index + 1]}
