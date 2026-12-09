@@ -39,6 +39,7 @@ export function MarkdownBody({ html }: MarkdownBodyProps) {
         zoom={{ maxZoomPixelRatio: 3, scrollToZoom: true }}
         carousel={{ finite: true }}
         controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
+        styles={{ container: { backgroundColor: 'rgb(0 0 0 / 0.7)' } }}
         render={{ buttonPrev: () => null, buttonNext: () => null }}
       />
     </>

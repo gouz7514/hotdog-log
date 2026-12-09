@@ -36,12 +36,12 @@
 }
 
 [data-theme='dark'] {
-  --color-background: hsl(210deg, 30%, 8%);
-  --color-background-hover: hsl(210deg, 30%, 15%);
+  --color-background: oklch(14.7% 0.004 49.25);
+  --color-background-hover: oklch(21.6% 0.006 56.043);
   --color-border: oklch(100% 0 0 / 0.1);
   --color-font: #ffffff;
-  --color-header: hsl(210deg, 30%, 8%);
-  --color-list-background: hsl(210deg, 22%, 15%);
+  --color-header: oklch(14.7% 0.004 49.25);
+  --color-list-background: oklch(26.8% 0.007 34.298);
   --color-code: #363636;
 }
 
@@ -74,25 +74,25 @@
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
     margin: 24px 0;
   }
 
   h2 {
-    font-size: 2rem;
+    font-size: 1.6rem;
     margin: 12px 0;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 
   h4 {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 
   h5 {
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
@@ -122,7 +122,7 @@
     }
 
     li {
-      margin: 0.3rem 0 0.3rem 1rem;
+      margin: 0.1rem 0 0.1rem 1rem;
       line-height: 1.6;
     }
 
@@ -137,6 +137,10 @@
     /* 강조는 색 없이 굵기로만 표현 */
     strong {
       font-weight: 700;
+    }
+
+    hr {
+      border-color: var(--color-border);
     }
 
     a {
@@ -163,15 +167,18 @@
     }
 
     h2 {
-      font-size: 1.6rem;
-      margin: 1.5rem 0 0;
+      font-size: 1.35rem;
+      margin: 3rem 0 0;
 
       & + h3 {
         margin-top: 1rem;
       }
     }
 
-    h3,
+    h3 {
+      margin-top: 2rem;
+    }
+
     h4 {
       margin-top: 1.5rem;
     }

@@ -1,6 +1,6 @@
 import dayjs from 'dayjs'
 
-import { BackButton } from '@/components/Atom'
+import { Divider } from '@/components/Atom'
 import { MarkdownBody } from '@/components/Molecule'
 
 interface MarkdownLayoutProps {
@@ -16,7 +16,6 @@ export function MarkdownLayout({
 }: MarkdownLayoutProps) {
   return (
     <div className="page-container">
-      <BackButton />
       <div className="mt-2 flex items-center justify-between">
         {date && (
           <div className="text-[0.9rem] font-normal brightness-60">
@@ -25,6 +24,7 @@ export function MarkdownLayout({
         )}
       </div>
       <h2 className="mt-1">{title}</h2>
+      <Divider />
 
       <MarkdownBody html={innerHtml} />
     </div>
