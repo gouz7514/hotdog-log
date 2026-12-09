@@ -26,7 +26,7 @@ Posts are Markdown files under `src/content/posts/{ko,en}/`, with the filename (
 - `src/lib/posts.ts` — `getAllPostData`, `getPostData`, `getAllPostTags`. The **Korean directory is the source of truth**: every `ko/*.md` defines a post; the matching `en/*.md` is used only when locale is `en` and that file exists, otherwise it falls back to Korean.
 - `src/lib/directoryToHtml.ts` — the `unified`/`remark`/`rehype` pipeline that turns a Markdown file into `{ id, contentHtml, ...frontmatter }`. Headings get ids and `#` anchor links via `rehype-slug`/`rehype-autolink-headings`. Code highlighting uses `rehype-pretty-code` with the `one-dark-pro` theme; external links get `target=_blank`.
 
-Everything is statically generated at build time. `src/app/[locale]/blog/[id]/page.tsx` (URL `/blog/<id>`; old `/posts/*` URLs permanently redirect via `next.config.ts`) builds params from the Korean filenames and emits **both `ko` and `en` routes for every post** via `generateStaticParams` (`dynamicParams = false`). Avoid dynamic APIs (`cookies()`, `headers()`) in pages, or they stop being static.
+Everything is statically generated at build time. `src/app/[locale]/post/[id]/page.tsx` (URL `/post/<id>`; old `/posts/*` and `/blog/*` URLs permanently redirect via `next.config.ts`) builds params from the Korean filenames and emits **both `ko` and `en` routes for every post** via `generateStaticParams` (`dynamicParams = false`). Avoid dynamic APIs (`cookies()`, `headers()`) in pages, or they stop being static.
 
 ### i18n
 

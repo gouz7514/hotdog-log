@@ -15,7 +15,7 @@ export function PostList({ posts, locale }: PostListProps) {
       {posts.map(({ id, title, summary, date }) => (
         <li key={id}>
           <Link
-            href={localePath(locale, `/blog/${id}`)}
+            href={localePath(locale, `/post/${id}`)}
             className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 py-2"
           >
             <span className="whitespace-nowrap text-gray">

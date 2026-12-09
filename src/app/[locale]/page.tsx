@@ -26,7 +26,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
       </h2>
       <PostList posts={recentPosts} locale={locale} />
       <Link
-        href={localePath(locale, '/blog')}
+        href={localePath(locale, '/post')}
         className="mt-6 block py-3 text-center underline"
       >
         {t(locale, 'posts.readMore')}

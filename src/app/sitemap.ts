@@ -9,13 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: BASE_URL, lastModified: '2024-02-21' },
-    { url: `${BASE_URL}/blog`, lastModified: '2024-02-21' },
+    { url: `${BASE_URL}/post`, lastModified: '2024-02-21' },
     { url: `${BASE_URL}/portfolio`, lastModified: '2026-10-12' },
     ...getAllPortfolioIds().map(id => ({
       url: `${BASE_URL}/portfolio/${id}`,
     })),
     ...posts.map(post => ({
-      url: `${BASE_URL}/blog/${post.id}`,
+      url: `${BASE_URL}/post/${post.id}`,
       lastModified: new Date(post.date).toISOString(),
     })),
   ]

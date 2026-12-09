@@ -21,13 +21,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/blog/[id]'>) {
+}: PageProps<'/[locale]/post/[id]'>) {
   const { locale, id } = await params
   const post = await getPostData(id, toLocale(locale))
 
   return pageMetadata({
     locale: toLocale(locale),
-    path: `/blog/${id}`,
+    path: `/post/${id}`,
     title: post.title,
     description: post.summary,
   })
@@ -35,7 +35,7 @@ export async function generateMetadata({
 
 export default async function Post({
   params,
-}: PageProps<'/[locale]/blog/[id]'>) {
+}: PageProps<'/[locale]/post/[id]'>) {
   const { locale, id } = await params
   const post = await getPostData(id, toLocale(locale))
 

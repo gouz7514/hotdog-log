@@ -5,12 +5,12 @@ import { toLocale } from '@/lib/translations'
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/blog'>) {
+}: PageProps<'/[locale]/post'>) {
   const locale = toLocale((await params).locale)
-  return pageMetadata({ locale, path: '/blog' })
+  return pageMetadata({ locale, path: '/post' })
 }
 
-export default async function Blog({ params }: PageProps<'/[locale]/blog'>) {
+export default async function Posts({ params }: PageProps<'/[locale]/post'>) {
   const locale = toLocale((await params).locale)
 
   return (
