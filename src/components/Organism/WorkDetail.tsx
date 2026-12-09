@@ -1,15 +1,15 @@
-import { PortfolioItem } from '@/types/types'
+import { WorkItem } from '@/types/types'
 
-import { PortfolioThumbnail } from '../Molecule'
+import { WorkThumbnail } from '../Molecule'
 
-interface PortfolioDetailProps {
-  item: Omit<PortfolioItem, 'id'> & { contentHtml: string }
+interface WorkDetailProps {
+  item: Omit<WorkItem, 'id'> & { contentHtml: string }
 }
 
-export function PortfolioDetail({ item }: PortfolioDetailProps) {
+export function WorkDetail({ item }: WorkDetailProps) {
   return (
     <>
-      <PortfolioThumbnail
+      <WorkThumbnail
         title={item.title}
         image={item.image}
         className="w-32 sm:w-40"

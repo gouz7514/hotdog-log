@@ -7,17 +7,21 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [20, 40, 60, 80, 100],
   },
-  // /posts → /blog → /post 로 주소 변경. 기존 링크·검색 결과를 위해 영구 리다이렉트
+  // 바뀐 주소(/posts → /blog → /post, /portfolio → /work). 기존 링크·검색 결과를 위해 영구 리다이렉트
   async redirects() {
-    return ['posts', 'blog'].flatMap(oldPath => [
+    return [
+      ['posts', 'post'],
+      ['blog', 'post'],
+      ['portfolio', 'work'],
+    ].flatMap(([from, to]) => [
       {
-        source: `/${oldPath}/:path*`,
-        destination: '/post/:path*',
+        source: `/${from}/:path*`,
+        destination: `/${to}/:path*`,
         permanent: true,
       },
       {
-        source: `/en/${oldPath}/:path*`,
-        destination: '/en/post/:path*',
+        source: `/en/${from}/:path*`,
+        destination: `/en/${to}/:path*`,
         permanent: true,
       },
     ])

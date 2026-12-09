@@ -10,15 +10,15 @@ export interface Post {
   date: string
 }
 
-export const portfolioCategories = ['web', 'app', 'etc'] as const
+export const workCategories = ['web', 'app', 'etc'] as const
 
-export type PortfolioCategory = (typeof portfolioCategories)[number]
+export type WorkCategory = (typeof workCategories)[number]
 
-export interface PortfolioItem {
+export interface WorkItem {
   id: string
   title: string
   summary: string
-  category: PortfolioCategory
+  category: WorkCategory
   image?: string
   links: Array<{ label: string; url: string }>
   date: string

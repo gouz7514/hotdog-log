@@ -1,9 +1,9 @@
-import { Modal, PortfolioThumbnail } from '@/components/Molecule'
-import { PortfolioDetail } from '@/components/Organism'
+import { Modal, WorkThumbnail } from '@/components/Molecule'
+import { WorkDetail } from '@/components/Organism'
 import { pageMetadata } from '@/lib/metadata'
-import { getAllPortfolioItems, getPortfolioItem } from '@/lib/portfolio'
 import { t, toLocale } from '@/lib/translations'
-import { portfolioCategories } from '@/types/types'
+import { getAllWorkItems, getWorkItem } from '@/lib/work'
+import { workCategories } from '@/types/types'
 
 const CATEGORY_LABELS = {
   web: 'Web',
@@ -13,33 +13,31 @@ const CATEGORY_LABELS = {
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/portfolio'>) {
+}: PageProps<'/[locale]/work'>) {
   const locale = toLocale((await params).locale)
-  return pageMetadata({ locale, path: '/portfolio', title: 'Portfolio' })
+  return pageMetadata({ locale, path: '/work', title: 'Work' })
 }
 
-export default async function Portfolio({
-  params,
-}: PageProps<'/[locale]/portfolio'>) {
+export default async function Work({ params }: PageProps<'/[locale]/work'>) {
   const locale = toLocale((await params).locale)
   const items = await Promise.all(
-    getAllPortfolioItems(locale).map(async item => ({
+    getAllWorkItems(locale).map(async item => ({
       ...item,
-      detail: await getPortfolioItem(item.id, locale),
+      detail: await getWorkItem(item.id, locale),
     })),
   )
 
   return (
     <div className="page-container mb-10">
-      <p className="mb-8 text-[1.1rem]">{t(locale, 'portfolio.intro')}</p>
-      {portfolioCategories.map(category => {
+      <p className="mb-8 text-[1.1rem]">{t(locale, 'work.intro')}</p>
+      {workCategories.map(category => {
         const categoryItems = items.filter(item => item.category === category)
         // 아직 만든 게 없는 카테고리는 숨긴다
         if (categoryItems.length === 0) return null
 
         return (
           <section key={category} className="mt-6 first:mt-0">
-            <h3 className="mb-4 border-b border-font pb-1 font-mono">
+            <h3 className="mb-4 border-b border-font pb-1">
               {CATEGORY_LABELS[category]}
             </h3>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-6">
@@ -52,7 +50,7 @@ export default async function Portfolio({
                         type="button"
                         className="group block w-full cursor-pointer text-left"
                       >
-                        <PortfolioThumbnail
+                        <WorkThumbnail
                           title={title}
                           image={image}
                           className="transition-transform duration-200 group-hover:scale-[1.03]"
@@ -66,7 +64,7 @@ export default async function Portfolio({
                       </button>
                     }
                   >
-                    <PortfolioDetail item={detail} />
+                    <WorkDetail item={detail} />
                   </Modal>
                 </li>
               ))}

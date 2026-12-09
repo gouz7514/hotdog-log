@@ -1,41 +1,41 @@
 import { BackButton } from '@/components/Atom'
-import { PortfolioDetail } from '@/components/Organism'
+import { WorkDetail } from '@/components/Organism'
 import { pageMetadata } from '@/lib/metadata'
-import { getAllPortfolioIds, getPortfolioItem } from '@/lib/portfolio'
 import { locales, toLocale } from '@/lib/translations'
+import { getAllWorkIds, getWorkItem } from '@/lib/work'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  const ids = getAllPortfolioIds()
+  const ids = getAllWorkIds()
   return locales.flatMap(locale => ids.map(id => ({ locale, id })))
 }
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/portfolio/[id]'>) {
+}: PageProps<'/[locale]/work/[id]'>) {
   const { locale, id } = await params
-  const item = await getPortfolioItem(id, toLocale(locale))
+  const item = await getWorkItem(id, toLocale(locale))
 
   return pageMetadata({
     locale: toLocale(locale),
-    path: `/portfolio/${id}`,
+    path: `/work/${id}`,
     title: item.title,
     description: item.summary,
   })
 }
 
-export default async function PortfolioDetailPage({
+export default async function WorkDetailPage({
   params,
-}: PageProps<'/[locale]/portfolio/[id]'>) {
+}: PageProps<'/[locale]/work/[id]'>) {
   const { locale, id } = await params
-  const item = await getPortfolioItem(id, toLocale(locale))
+  const item = await getWorkItem(id, toLocale(locale))
 
   return (
     <div className="page-container mb-10">
       <BackButton />
       <div className="mt-4">
-        <PortfolioDetail item={item} />
+        <WorkDetail item={item} />
       </div>
     </div>
   )
