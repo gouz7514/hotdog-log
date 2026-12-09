@@ -1,12 +1,15 @@
 {
   "home": {
     "intro": "Trying out whatever I want to do.\nHello Real World!",
-    "posts": "Posts"
+    "posts": "I wrote",
+    "works": "I made"
   },
   "posts": {
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "prev": "Previous",
+    "next": "Next"
   },
-  "portfolio": {
+  "work": {
     "intro": "I build things worth using"
   }
 }

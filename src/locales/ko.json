@@ -1,12 +1,15 @@
 {
   "home": {
     "intro": "하고 싶은 걸 마음껏 해보려해요.\nHello Real World!",
-    "posts": "글"
+    "posts": "썼어요",
+    "works": "만들었어요"
   },
   "posts": {
-    "readMore": "더 읽어보기"
+    "readMore": "더 읽어보기",
+    "prev": "이전 글",
+    "next": "다음 글"
   },
-  "portfolio": {
+  "work": {
     "intro": "쓸만한 걸 보고 만들어요"
   }
 }
