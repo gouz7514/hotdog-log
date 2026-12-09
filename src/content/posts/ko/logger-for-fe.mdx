@@ -32,10 +32,10 @@ date: '2026-06-09 00:00:00'
 
 | 후보 | 장점 | 단점 |
 |---|---|---|
-| consola | 보기 좋은 로그 메시지 (pretty log)<br>우수한 DX | 구조화된 로깅에 약함<br>운영 로그 파이프라인 측면에서 애매 |
-| pino | 매우 빠름<br>한 줄 JSON 출력 기본<br>공식적으로 browser 옵션 제공 | 일부 옵션 학습 필요 |
-| winston | transport를 통해 file, DB 등에 저장 용이<br>format combine 통해 출력 형태 정의 가능 | 브라우저 친화적이지 않음<br>속도 느림 |
-| loglevel | 매우 가볍고 단순<br>console wrapper에 적합 | 구조화된 로깅에 약함<br>transport / context 기능 부족 |
+| consola | 보기 좋은 로그 메시지 (pretty log)<br />우수한 DX | 구조화된 로깅에 약함<br />운영 로그 파이프라인 측면에서 애매 |
+| pino | 매우 빠름<br />한 줄 JSON 출력 기본<br />공식적으로 browser 옵션 제공 | 일부 옵션 학습 필요 |
+| winston | transport를 통해 file, DB 등에 저장 용이<br />format combine 통해 출력 형태 정의 가능 | 브라우저 친화적이지 않음<br />속도 느림 |
+| loglevel | 매우 가볍고 단순<br />console wrapper에 적합 | 구조화된 로깅에 약함<br />transport / context 기능 부족 |
 
 <figure>
   <img src="/images/blog/logger-for-fe/logger-npm-trend.png" alt="logger npm trend" />
@@ -50,7 +50,7 @@ npm trend 상으로 consola가 앞서지만, JSON 출력을 기본으로 하고 
 최초에는 유저가 어디서(Where) 어떤 동작(What)을 했는지를 상하 관계로 포함하는 breadcrumb같은 구조를 고민했으나
 <figure>
   <img src="/images/blog/logger-for-fe/logger-message-anatomy.png" alt="logger message anatomy" />
-  <figcaption>출처 : https://velog.io/@moreso/data-event-design-for-frontend</figcaption>
+  <figcaption>출처 : [velog @moreso](https://velog.io/@moreso/data-event-design-for-frontend)</figcaption>
 </figure>
 
 유저의 행동 데이터, 퍼널 등을 파악하는 게 목적이라면 유효하겠지만, 최초 목표로 한 에러와 같이 특정 상황만 보기 위해서는 필요 이상으로 복잡하다는 생각이 들어 최종적으로는 “로그명(과 필요하다면 로그 메시지)”만 선언하는 구조로 구현했습니다.
@@ -70,7 +70,7 @@ npm trend 상으로 consola가 앞서지만, JSON 출력을 기본으로 하고 
 | version | 서비스 버전 | 2.14.1 |
 | logPath | 로그 발생 경로 | /admin/deal/chat |
 | logSource | 브라우저 로그 식별용 | browser |
-| error | Error 인스턴스 자동 직렬화 | { type, message, stack, status, url, method, data } |
+| error | Error 인스턴스 자동 직렬화 | \{ type, message, stack, status, url, method, data \} |
 
 위 property 중 logName, logMessage, username을 제외한 모든 값은 로거를 호출하는 서비스가 아닌 로거 자체에서 파악하는 구조를 그린 뒤 실제 구현을 진행했습니다.
 

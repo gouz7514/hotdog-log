@@ -1,11 +1,11 @@
 'use client'
 
-import { MouseEvent, useState } from 'react'
+import { MouseEvent, ReactNode, useState } from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 
 interface MarkdownBodyProps {
-  html: string
+  children: ReactNode
 }
 
 interface ZoomedImage {
@@ -13,8 +13,8 @@ interface ZoomedImage {
   alt: string
 }
 
-// md → HTML 본문. 본문 이미지를 클릭하면 확대·이동 가능한 이미지 뷰어로 보여준다
-export function MarkdownBody({ html }: MarkdownBodyProps) {
+// 글 본문. 본문 이미지를 클릭하면 확대·이동 가능한 이미지 뷰어로 보여준다
+export function MarkdownBody({ children }: MarkdownBodyProps) {
   const [image, setImage] = useState<ZoomedImage | null>(null)
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -29,8 +29,9 @@ export function MarkdownBody({ html }: MarkdownBodyProps) {
       <div
         className="markdown-body [&_img]:cursor-zoom-in"
         onClick={handleClick}
-        dangerouslySetInnerHTML={{ __html: html }}
-      />
+      >
+        {children}
+      </div>
       <Lightbox
         open={image !== null}
         close={() => setImage(null)}
@@ -40,7 +41,11 @@ export function MarkdownBody({ html }: MarkdownBodyProps) {
         carousel={{ finite: true }}
         controller={{ closeOnBackdropClick: true, closeOnPullDown: true }}
         styles={{ container: { backgroundColor: 'rgb(0 0 0 / 0.7)' } }}
-        render={{ buttonPrev: () => null, buttonNext: () => null }}
+        render={{
+          buttonPrev: () => null,
+          buttonNext: () => null,
+          buttonZoom: () => null,
+        }}
       />
     </>
   )

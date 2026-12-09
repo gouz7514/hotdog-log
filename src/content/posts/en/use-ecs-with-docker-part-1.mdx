@@ -14,7 +14,7 @@ The reason for using nginx along with Django is that the `runserver` command use
 
 ![runserver is for development and testing](https://images.velog.io/images/gouz7514/post/8cd5583d-efe4-489b-ab2b-e9ecb9f70bae/%E1%84%89%E1%85%B3%E1%84%8F%E1%85%B3%E1%84%85%E1%85%B5%E1%86%AB%E1%84%89%E1%85%A3%E1%86%BA%202022-02-18%20%E1%84%8B%E1%85%A9%E1%84%92%E1%85%AE%202.08.55.png)
 
-(Source: https://docs.djangoproject.com/en/2.2/ref/django-admin/#runserver)
+(Source: [Django docs - runserver](https://docs.djangoproject.com/en/2.2/ref/django-admin/#runserver))
 
 For this reason, we use uWSGI, a type of WSGI (Web Server Gateway Interface), instead of runserver to run Django.
 

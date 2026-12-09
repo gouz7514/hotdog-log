@@ -32,9 +32,9 @@ date: '2026-01-25 23:00:00'
 
 위 사진에서 볼 수 있듯 Nuxt CF는 당연히 migration 이후 비용이 줄었고 (상단 2개 그래프), Next.js CF 그리고 ELB와 연결된 CF를 하나하나 파헤쳐보았다.
 
-## 1. CloudFront 다이어트 - Next.Js static asset
+## 1. CloudFront 다이어트 - Next.Js
 
-### 1.1 원인 파악 - chunk 분석, network coverage 분석
+### 1.1 원인 파악 - chunk, network coverage 분석
 실제 서비스 상에서 요청하는 Requests와 Data Transfer가 어느 정도인지 파악하기 위해 `@next/bundle-analyzer`를 사용해 chunk 분석을 진행했다. 서비스의 특성 상 특정 페이지 (크리에이터 각각의 프로필 페이지)에 트래픽이 집중되기 때문에 해당 페이지만을 대상으로 분석했다.
 
 ![chunk asis](/images/blog/optimizing-nextjs-cloudfront/chunk-asis.png)
@@ -125,7 +125,7 @@ async headers() {
 },
 ```
 <figure>
-  <img src="/images/blog/optimizing-nextjs-cloudfront/cached-font.png" alt="cached font">
+  <img src="/images/blog/optimizing-nextjs-cloudfront/cached-font.png" alt="cached font" />
   <figcaption>폰트 헤더에 캐싱이 적용된 모습</figcaption>
 </figure>
 
@@ -162,7 +162,7 @@ export function FontLoader({ fontKey }: FontLoaderProps) {
 
 ### 2.3 결과
 <figure>
-  <img src="/images/blog/optimizing-nextjs-cloudfront/cloudfront-result.png" alt="cached font">
+  <img src="/images/blog/optimizing-nextjs-cloudfront/cloudfront-result.png" alt="cached font" />
   <figcaption>CF requests, BytesDownloaded 개선 결과 (Cloudwatch)</figcaption>
 </figure>
 

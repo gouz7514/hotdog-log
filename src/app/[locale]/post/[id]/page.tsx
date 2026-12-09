@@ -1,9 +1,10 @@
 import fs from 'fs'
 import path from 'path'
 
+import { PostNavigation } from '@/components/Molecule'
 import { MarkdownLayout } from '@/components/Template'
 import { pageMetadata } from '@/lib/metadata'
-import { getPostData } from '@/lib/posts'
+import { getAllPostData, getPostData } from '@/lib/posts'
 import { locales, toLocale } from '@/lib/translations'
 
 export const dynamicParams = false
@@ -13,8 +14,8 @@ export function generateStaticParams() {
   const koDirectory = path.join(process.cwd(), 'src/content/posts/ko')
   const ids = fs
     .readdirSync(koDirectory)
-    .filter(fileName => fileName.endsWith('.md'))
-    .map(fileName => fileName.replace(/\.md$/, ''))
+    .filter(fileName => fileName.endsWith('.mdx'))
+    .map(fileName => fileName.replace(/\.mdx$/, ''))
 
   return locales.flatMap(locale => ids.map(id => ({ locale, id })))
 }
@@ -36,14 +37,27 @@ export async function generateMetadata({
 export default async function Post({
   params,
 }: PageProps<'/[locale]/post/[id]'>) {
-  const { locale, id } = await params
-  const post = await getPostData(id, toLocale(locale))
+  const { locale: rawLocale, id } = await params
+  const locale = toLocale(rawLocale)
+  const post = await getPostData(id, locale)
+
+  // 최신순 목록 기준: 이전 글은 한 칸 뒤(더 오래된 글), 다음 글은 한 칸 앞
+  const posts = getAllPostData(locale)
+  const index = posts.findIndex(item => item.id === id)
 
   return (
     <MarkdownLayout
       title={post.title}
-      innerHtml={post.contentHtml}
       date={post.date}
-    />
+      footer={
+        <PostNavigation
+          prev={posts[index + 1]}
+          next={posts[index - 1]}
+          locale={locale}
+        />
+      }
+    >
+      {post.content}
+    </MarkdownLayout>
   )
 }

@@ -1,17 +1,21 @@
 import dayjs from 'dayjs'
+import { ReactNode } from 'react'
 
 import { Divider } from '@/components/Atom'
 import { MarkdownBody } from '@/components/Molecule'
 
 interface MarkdownLayoutProps {
   title: string
-  innerHtml: string
+  children: ReactNode
+  // 본문 아래에 붙는 영역 (이전/다음 글 등)
+  footer?: ReactNode
   date?: string
 }
 
 export function MarkdownLayout({
   title,
-  innerHtml,
+  children,
+  footer,
   date,
 }: MarkdownLayoutProps) {
   return (
@@ -26,7 +30,8 @@ export function MarkdownLayout({
       <h2 className="mt-1">{title}</h2>
       <Divider />
 
-      <MarkdownBody html={innerHtml} />
+      <MarkdownBody>{children}</MarkdownBody>
+      {footer}
     </div>
   )
 }

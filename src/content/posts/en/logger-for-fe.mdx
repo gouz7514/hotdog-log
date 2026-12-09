@@ -33,10 +33,10 @@ I wanted to build a logger that works both in the browser and server-side, so I 
 
 | Candidate | Pros | Cons |
 |---|---|---|
-| consola | Pretty log messages<br>Excellent DX | Weak at structured logging<br>Awkward for production log pipelines |
-| pino | Very fast<br>Single-line JSON output by default<br>Official browser option support | Some options have a learning curve |
-| winston | Easy to save to file, DB, etc. via transports<br>Output format definable via format combine | Not browser-friendly<br>Slow |
-| loglevel | Very lightweight and simple<br>Good as a console wrapper | Weak at structured logging<br>Lacks transport/context features |
+| consola | Pretty log messages<br />Excellent DX | Weak at structured logging<br />Awkward for production log pipelines |
+| pino | Very fast<br />Single-line JSON output by default<br />Official browser option support | Some options have a learning curve |
+| winston | Easy to save to file, DB, etc. via transports<br />Output format definable via format combine | Not browser-friendly<br />Slow |
+| loglevel | Very lightweight and simple<br />Good as a console wrapper | Weak at structured logging<br />Lacks transport/context features |
 
 <figure>
   <img src="/images/blog/logger-for-fe/logger-npm-trend.png" alt="logger npm trend" />
@@ -51,7 +51,7 @@ Now that I've chosen a logging tool, it's time to design the log message structu
 Initially, I considered a breadcrumb-like structure that would include where (Where) the user was and what action (What) they took in a hierarchical relationship.
 <figure>
   <img src="/images/blog/logger-for-fe/logger-message-anatomy.png" alt="logger message anatomy" />
-  <figcaption>Source: https://velog.io/@moreso/data-event-design-for-frontend</figcaption>
+  <figcaption>Source: [velog @moreso](https://velog.io/@moreso/data-event-design-for-frontend)</figcaption>
 </figure>
 
 This would be valid if the goal was to understand user behavior data and funnels, but for viewing specific situations like errors (my initial goal), it felt unnecessarily complex. So I ultimately implemented a structure where you just declare "log name (and log message if needed)."
@@ -63,7 +63,7 @@ Below are the properties included in actual log messages and their descriptions:
 | logName | Log name | axios.response.error |
 | logMessage | Message to include in the log | failed to fetch profile for user |
 | username | Inpock username | hakjae |
-| logLevel | Log level<br>(only error in production) | error / info |
+| logLevel | Log level<br />(only error in production) | error / info |
 | logService | Service name | business |
 | logEnvironment | NODE_ENV from environment variables | production |
 | logStage | Deployment environment | production |
@@ -71,7 +71,7 @@ Below are the properties included in actual log messages and their descriptions:
 | version | Service version | 2.14.1 |
 | logPath | Path where log occurred | /admin/deal/chat |
 | logSource | For identifying browser logs | browser |
-| error | Auto-serialized Error instance | { type, message, stack, status, url, method, data } |
+| error | Auto-serialized Error instance | \{ type, message, stack, status, url, method, data \} |
 
 Among the properties above, I designed the structure so that all values except logName, logMessage, and username would be determined by the logger itself, not the service calling the logger, and then proceeded with implementation.
 
