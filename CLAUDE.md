@@ -21,7 +21,7 @@ Package manager is **pnpm** (other package managers are blocked via `only-allow`
 
 ### Content pipeline (MDX posts, Markdown work)
 
-Posts are **MDX** files under `src/content/posts/{ko,en}/`, with the filename (minus `.mdx`) as the post `id`. Frontmatter fields (parsed by `gray-matter`): `title`, `summary`, `tags` (string array), `date` (`'YYYY-MM-DD HH:mm:ss'`, used for descending sort).
+Posts are **MDX** files under `src/content/posts/{ko,en}/`, with the filename (minus `.mdx`) as the post `id`. Frontmatter fields (parsed by `gray-matter`): `title`, `summary`, `tags` (string array), `date` (`'YYYY-MM-DD HH:mm:ss'`, used for descending sort). Optional `series` (string): posts sharing it form a series (episodes ordered by `date`) — `src/lib/series.ts` folds them into one expandable `[시리즈]` row in `PostList` and the post page shows `SeriesNavigation` under the title.
 
 - `src/lib/posts.ts` — `getAllPostData`, `getPostData`, `getAllPostTags`. The **Korean directory is the source of truth**: every `ko/*.mdx` defines a post; the matching `en/*.mdx` is used only when locale is `en` and that file exists, otherwise it falls back to Korean.
 - `src/lib/mdx.tsx` — `compilePostMdx` renders a post with `next-mdx-remote/rsc` (`compileMDX`) into React (`content`), using the same remark/rehype plugins as below. It maps every Markdown link `[text](url)` to `MdxLink`, which renders external URLs with the `ExternalLink` atom (`target=_blank`); components in its `components` map (e.g. `<ExternalLink>`) can also be used directly in MDX. MDX is stricter than Markdown: self-close tags (`<br />`, `<img />`), use `className` not `style="..."`, and escape `{`/`}` in prose (JS expressions are blocked and silently dropped).
