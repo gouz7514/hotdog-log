@@ -8,6 +8,7 @@ import { isLocale, locales } from '@/lib/translations'
 
 import type { Metadata } from 'next'
 
+import 'd2coding/d2coding-subset.css'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import '@/styles/globals.css'
 

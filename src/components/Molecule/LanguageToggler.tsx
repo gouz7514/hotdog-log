@@ -30,7 +30,7 @@ export function LanguageToggler({ locale }: LanguageTogglerProps) {
       onClick={saveLocale}
       className="select-none"
     >
-      <h4>{nextLocale.toUpperCase()}</h4>
+      <h4>{nextLocale === 'ko' ? '한' : 'EN'}</h4>
     </a>
   )
 }

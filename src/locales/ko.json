@@ -1,8 +1,15 @@
 {
-  "posts": {
-    "loadMore": "더 보기"
+  "home": {
+    "intro": "하고 싶은 걸 마음껏 해보려해요.\nHello Real World!",
+    "posts": "썼어요",
+    "works": "만들었어요"
   },
-  "portfolio": {
+  "posts": {
+    "readMore": "더 읽어보기",
+    "prev": "이전 글",
+    "next": "다음 글"
+  },
+  "work": {
     "intro": "쓸만한 걸 보고 만들어요"
   }
 }

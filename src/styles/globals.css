@@ -1,5 +1,5 @@
 @import 'tailwindcss';
-@import './markdown.css';
+@import 'yet-another-react-lightbox/styles.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -7,9 +7,8 @@
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
-  --font-mono:
-    Consolas, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-    Bitstream Vera Sans Mono, Courier New;
+  /* 코드(블록·인라인) 전용 */
+  --font-mono: D2Coding, Consolas, Monaco, monospace;
 
   --color-blue: #0064ff;
   --color-orange: #ff5b1a;
@@ -33,18 +32,16 @@
   --color-header: #e3f2fd;
   --color-list-background: #eaeaea;
   --color-code: #e9ecef;
-  --color-blockquote: hsl(225deg, 25%, 95%);
 }
 
 [data-theme='dark'] {
-  --color-background: hsl(210deg, 30%, 8%);
-  --color-background-hover: hsl(210deg, 30%, 15%);
+  --color-background: oklch(14.7% 0.004 49.25);
+  --color-background-hover: oklch(21.6% 0.006 56.043);
   --color-border: oklch(100% 0 0 / 0.1);
   --color-font: #ffffff;
-  --color-header: hsl(210deg, 30%, 8%);
-  --color-list-background: hsl(210deg, 22%, 15%);
+  --color-header: oklch(14.7% 0.004 49.25);
+  --color-list-background: oklch(26.8% 0.007 34.298);
   --color-code: #363636;
-  --color-blockquote: hsl(210deg, 22%, 15%);
 }
 
 @utility page-container {
@@ -76,25 +73,25 @@
   }
 
   h1 {
-    font-size: 3rem;
+    font-size: 2rem;
     margin: 24px 0;
   }
 
   h2 {
-    font-size: 2rem;
+    font-size: 1.6rem;
     margin: 12px 0;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 
   h4 {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
   }
 
   h5 {
-    font-size: 1.1rem;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
@@ -105,5 +102,192 @@
   h5,
   h6 {
     font-weight: bold;
+  }
+}
+
+/* md → HTML 변환 결과(dangerouslySetInnerHTML)용 스타일. 글자 크기는 h2만 본문용으로 줄이고 나머지는 위 base 값을 쓴다 */
+@layer components {
+  .markdown-body {
+    @media screen and (max-width: 600px) {
+      font-size: 1.05rem;
+    }
+
+    /* 단일 개행도 줄바꿈으로 보이도록 pre-wrap 유지, 문단 간격(1em)은 줄 간격보다 확실히 크게 */
+    p {
+      margin: 0.75em 0;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      line-height: 1.6;
+    }
+
+    li {
+      margin: 0.1rem 0 0.1rem 1rem;
+      line-height: 1.6;
+    }
+
+    /* 불렛은 깊이에 따라 ● → ○ → ■ */
+    ul li {
+      list-style: disc;
+    }
+
+    ul ul li {
+      list-style: circle;
+    }
+
+    ul ul ul li {
+      list-style: square;
+    }
+
+    ol li {
+      list-style: decimal;
+    }
+
+    /* 강조는 색 없이 굵기로만 표현 */
+    strong {
+      font-weight: 700;
+    }
+
+    hr {
+      border-color: var(--color-border);
+    }
+
+    a {
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      position: relative;
+      scroll-margin-top: 80px; /* 헤더 높이 + 여유 공간 */
+
+      &:hover .anchor-link {
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      margin: 1.8rem 0 0;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 3rem 0 0;
+
+      & + h3 {
+        margin-top: 1rem;
+      }
+    }
+
+    h3 {
+      margin-top: 2rem;
+    }
+
+    h4 {
+      margin-top: 1.5rem;
+    }
+
+    h3 ~ h4 {
+      margin-top: 1rem;
+    }
+
+    h5 {
+      margin-top: 1.3rem;
+    }
+
+    .anchor-link {
+      opacity: 0;
+      margin-left: 0.5rem;
+      text-decoration: none;
+      font-size: 0.9em;
+
+      &:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+
+      &::before {
+        content: '#';
+      }
+    }
+
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.6rem 1rem;
+      border-left: 0.25rem solid var(--color-gray);
+
+      h4 {
+        margin-top: 0;
+      }
+
+      p {
+        margin: 0.3rem 0;
+      }
+    }
+
+    code {
+      background: var(--color-code);
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      font-size: 85%;
+      font-family: var(--font-mono);
+    }
+
+    pre {
+      padding: 1rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      font-family: var(--font-mono);
+
+      code {
+        padding: 0;
+        background: initial;
+        font-size: inherit;
+        font-family: inherit;
+      }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      overflow-x: auto;
+      display: block;
+      justify-items: center;
+
+      th,
+      td {
+        border: 1px solid var(--color-border);
+        padding: 0.6rem 1rem;
+        text-align: left;
+      }
+
+      th {
+        font-weight: 600;
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 744px;
+      margin: 1.5rem auto 0;
+
+      @media screen and (max-width: 600px) {
+        max-width: calc(100% - 40px);
+      }
+    }
+
+    figcaption {
+      margin-top: 0.5rem;
+      text-align: center;
+      font-style: italic;
+    }
   }
 }

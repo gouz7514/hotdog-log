@@ -1,8 +1,15 @@
 {
-  "posts": {
-    "loadMore": "Load more"
+  "home": {
+    "intro": "Trying out whatever I want to do.\nHello Real World!",
+    "posts": "I wrote",
+    "works": "I made"
   },
-  "portfolio": {
+  "posts": {
+    "readMore": "Read more",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "work": {
     "intro": "I build things worth using"
   }
 }

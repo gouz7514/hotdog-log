@@ -5,7 +5,7 @@ import matter from 'gray-matter'
 
 import { Post } from '../types/types'
 
-import directoryToHtml from './directoryToHtml'
+import { compilePostMdx } from './mdx'
 import { Locale } from './translations'
 
 const postsDirectory = path.join(process.cwd(), 'src/content/posts')
@@ -16,13 +16,13 @@ export function getAllPostData(locale: Locale = 'ko') {
 
   // 한국어 디렉토리의 모든 마크다운 파일을 가져옴
   const koFileNames = fs.existsSync(koDirectory)
-    ? fs.readdirSync(koDirectory).filter(fileName => fileName.endsWith('.md'))
+    ? fs.readdirSync(koDirectory).filter(fileName => fileName.endsWith('.mdx'))
     : []
 
   const allPostsData: Post[] = []
 
   koFileNames.forEach(fileName => {
-    const id = fileName.replace(/\.md$/, '')
+    const id = fileName.replace(/\.mdx$/, '')
     const koFilePath = path.join(koDirectory, fileName)
     const enFilePath = path.join(enDirectory, fileName)
 
@@ -51,13 +51,19 @@ export async function getPostData(id: string, locale: Locale = 'ko') {
   const koDirectory = path.join(postsDirectory, 'ko')
   const enDirectory = path.join(postsDirectory, 'en')
 
-  const enFilePath = path.join(enDirectory, `${id}.md`)
+  const enFilePath = path.join(enDirectory, `${id}.mdx`)
 
   // 영어 버전이 있으면 영어 버전을, 없으면 한국어 버전을 사용
-  const targetDirectory =
-    locale === 'en' && fs.existsSync(enFilePath) ? enDirectory : koDirectory
+  const targetFilePath =
+    locale === 'en' && fs.existsSync(enFilePath)
+      ? enFilePath
+      : path.join(koDirectory, `${id}.mdx`)
 
-  return directoryToHtml(targetDirectory, id)
+  const { content, frontmatter } = await compilePostMdx<Omit<Post, 'id'>>(
+    fs.readFileSync(targetFilePath, 'utf8'),
+  )
+
+  return { id, content, ...frontmatter }
 }
 
 export function getAllPostTags(locale: Locale = 'ko') {

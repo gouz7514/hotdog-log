@@ -1,28 +1,29 @@
-import { IconGithub, IconGmail, IconInstagram, IconLinkedIn } from '../Icon'
+import { IconInstagram, IconLinkedIn, IconThreads } from '../Icon'
 
 export function Footer() {
   return (
     <footer className="relative bottom-8 flex w-full flex-col items-center">
-      <div className="mt-10 flex items-center gap-6">
-        <a href="https://github.com/gouz7514" target="_blank" rel="noopener">
-          <IconGithub className="size-[30px]" />
-        </a>
+      <div className="mt-10 flex items-center gap-4">
         <a
           href="https://www.linkedin.com/in/hakjae"
           target="_blank"
           rel="noopener"
         >
-          <IconLinkedIn className="size-[30px]" />
+          <IconLinkedIn className="size-[24px]" />
         </a>
         <a
           href="https://www.instagram.com/coffeerro"
           target="_blank"
           rel="noopener"
         >
-          <IconInstagram className="size-[30px]" />
+          <IconInstagram className="size-[24px]" />
         </a>
-        <a href="mailto:hakjae.dev@gmail.com">
-          <IconGmail className="size-[30px]" />
+        <a
+          href="https://www.threads.com/@coffeerro"
+          target="_blank"
+          rel="noopener"
+        >
+          <IconThreads className="size-[24px]" />
         </a>
       </div>
     </footer>

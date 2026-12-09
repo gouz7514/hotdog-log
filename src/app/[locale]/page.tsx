@@ -1,12 +1,13 @@
 import Link from 'next/link'
 
+import { PostList } from '@/components/Molecule'
+import { ShowCase } from '@/components/Organism'
 import { pageMetadata } from '@/lib/metadata'
-import { localePath, toLocale } from '@/lib/translations'
+import { getAllPostData } from '@/lib/posts'
+import { localePath, t, toLocale } from '@/lib/translations'
+import { getAllWorkItems } from '@/lib/work'
 
-const MENUS = [
-  { label: 'Blog', path: '/blog' },
-  { label: 'Portfolio', path: '/portfolio' },
-]
+const RECENT_POST_COUNT = 3
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
   const locale = toLocale((await params).locale)
@@ -15,18 +16,27 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
   const locale = toLocale((await params).locale)
+  const recentPosts = getAllPostData(locale).slice(0, RECENT_POST_COUNT)
+  const works = getAllWorkItems(locale).filter(item => item.category === 'app')
 
   return (
-    <main className="page-container flex min-h-[calc(100vh-180px)] flex-col justify-center">
-      <ul className="flex flex-col gap-4">
-        {MENUS.map(({ label, path }) => (
-          <li key={path}>
-            <Link href={localePath(locale, path)} className="hover:underline">
-              <h2>{label}</h2>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <main className="page-container mb-10 text-[0.9rem] sm:text-base">
+      <p className="mb-8 text-[1.1rem] whitespace-pre-line">
+        {t(locale, 'home.intro')}
+      </p>
+      <h2 className="mb-4 text-[1.25rem]">{t(locale, 'home.posts')}</h2>
+      <PostList posts={recentPosts} locale={locale} />
+      <Link
+        href={localePath(locale, '/post')}
+        className="block py-3 text-center underline"
+      >
+        {t(locale, 'posts.readMore')}
+      </Link>
+
+      <section className="mt-8">
+        <h2 className="mb-4 text-[1.25rem]">{t(locale, 'home.works')}</h2>
+        <ShowCase works={works} />
+      </section>
     </main>
   )
 }
