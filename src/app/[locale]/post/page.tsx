@@ -14,7 +14,7 @@ export default async function Posts({ params }: PageProps<'/[locale]/post'>) {
   const locale = toLocale((await params).locale)
 
   return (
-    <div className="page-container mb-10 font-mono text-[0.9rem] sm:text-base">
+    <div className="page-container mb-10 text-[0.9rem] sm:text-base">
       <PostList posts={getAllPostData(locale)} locale={locale} />
     </div>
   )

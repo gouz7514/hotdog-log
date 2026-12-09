@@ -19,12 +19,13 @@ There is no test suite.
 
 ## Architecture
 
-### Content pipeline (Markdown → HTML)
+### Content pipeline (MDX posts, Markdown work)
 
-Posts are Markdown files under `src/content/posts/{ko,en}/`, with the filename (minus `.md`) as the post `id`. Frontmatter fields (parsed by `gray-matter`): `title`, `summary`, `tags` (string array), `date` (`'YYYY-MM-DD HH:mm:ss'`, used for descending sort).
+Posts are **MDX** files under `src/content/posts/{ko,en}/`, with the filename (minus `.mdx`) as the post `id`. Frontmatter fields (parsed by `gray-matter`): `title`, `summary`, `tags` (string array), `date` (`'YYYY-MM-DD HH:mm:ss'`, used for descending sort).
 
-- `src/lib/posts.ts` — `getAllPostData`, `getPostData`, `getAllPostTags`. The **Korean directory is the source of truth**: every `ko/*.md` defines a post; the matching `en/*.md` is used only when locale is `en` and that file exists, otherwise it falls back to Korean.
-- `src/lib/directoryToHtml.ts` — the `unified`/`remark`/`rehype` pipeline that turns a Markdown file into `{ id, contentHtml, ...frontmatter }`. Headings get ids and `#` anchor links via `rehype-slug`/`rehype-autolink-headings`. Code highlighting uses `rehype-pretty-code` with the `one-dark-pro` theme; external links get `target=_blank`.
+- `src/lib/posts.ts` — `getAllPostData`, `getPostData`, `getAllPostTags`. The **Korean directory is the source of truth**: every `ko/*.mdx` defines a post; the matching `en/*.mdx` is used only when locale is `en` and that file exists, otherwise it falls back to Korean.
+- `src/lib/mdx.tsx` — `compilePostMdx` renders a post with `next-mdx-remote/rsc` (`compileMDX`) into React (`content`), using the same remark/rehype plugins as below. It maps every Markdown link `[text](url)` to `MdxLink`, which renders external URLs with the `ExternalLink` atom (`target=_blank`); components in its `components` map (e.g. `<ExternalLink>`) can also be used directly in MDX. MDX is stricter than Markdown: self-close tags (`<br />`, `<img />`), use `className` not `style="..."`, and escape `{`/`}` in prose (JS expressions are blocked and silently dropped).
+- `src/lib/directoryToHtml.ts` — the `unified`/`remark`/`rehype` pipeline used only by work items; turns a Markdown file into `{ id, contentHtml, ...frontmatter }`. Headings get ids and `#` anchor links via `rehype-slug`/`rehype-autolink-headings`. Code highlighting uses `rehype-pretty-code` with the `one-dark-pro` theme; external links get `target=_blank`.
 
 Everything is statically generated at build time. `src/app/[locale]/post/[id]/page.tsx` (URL `/post/<id>`; old `/posts/*` and `/blog/*` URLs permanently redirect via `next.config.ts`) builds params from the Korean filenames and emits **both `ko` and `en` routes for every post** via `generateStaticParams` (`dynamicParams = false`). Avoid dynamic APIs (`cookies()`, `headers()`) in pages, or they stop being static.
 
@@ -35,7 +36,8 @@ All routes live under `src/app/[locale]/` (`ko` | `en`). Public URLs keep the ol
 ### Styling & theming
 
 - **Tailwind CSS v4** (CSS-first config, no `tailwind.config`). Tokens, base styles and custom utilities (`page-container`) live in `src/styles/globals.css` under `@theme static`.
-- All styles live in the single file `src/styles/globals.css`. Heading font sizes are defined only in `@layer base`; the rendered post HTML (`.markdown-body`, used by blog posts and portfolio detail) is styled in `@layer components` of the same file (spacing/code/table, plus a smaller body `h2`; emphasis is by font weight only, no accent colors), since utility classes can't be applied to `dangerouslySetInnerHTML` output. Post paragraphs use `white-space: pre-wrap`, so a single newline in Markdown renders as a line break.
+- All styles live in the single file `src/styles/globals.css`. Heading font sizes are defined only in `@layer base`; the rendered post HTML (`.markdown-body`, used by blog posts and work detail) is styled in `@layer components` of the same file (spacing/code/table, plus a smaller body `h2`; emphasis is by font weight only, no accent colors), since utility classes can't be applied to `dangerouslySetInnerHTML` output. Post paragraphs use `white-space: pre-wrap`, so a single newline in Markdown renders as a line break.
+- Fonts: Pretendard (`pretendard` package, imported in `layout.tsx`) is the default `font-sans` everywhere. `--font-mono` (D2Coding, `d2coding` package also imported in `layout.tsx`) is reserved for code — `.markdown-body` `pre`/`code` only; don't use `font-mono` elsewhere.
 - Dark mode: `data-theme` on `<html>`, set before paint by an inline script in `src/app/[locale]/layout.tsx` and toggled by `DarkMode`. Theme-dependent colors are CSS variables overridden under `[data-theme='dark']`; the `dark:` variant targets the same attribute. No React state or context for theme — icons use `currentColor`.
 - Metadata (canonical, hreflang, Open Graph) is built per page with `pageMetadata()` in `src/lib/metadata.ts`. `src/app/sitemap.ts` generates the sitemap.
 
@@ -50,5 +52,5 @@ Path alias `@/*` → `src/*`.
 
 - Prettier: **no semicolons**, single quotes, trailing commas (`all`), `printWidth` 80, `arrowParens: avoid`.
 - ESLint enforces ordered/alphabetized imports with `newlines-between` groups (builtin → external → internal → parent → sibling → index → object → type). Run `pnpm lint:fix` to auto-sort before committing.
-- To add a post: create `src/content/posts/ko/<id>.md` (required) and optionally `src/content/posts/en/<id>.md` with matching frontmatter.
-- To add a portfolio project: create `src/content/portfolio/ko/<id>.md` (required, optional `en/<id>.md`) with frontmatter `title`, `summary`, `category` (`web` | `app` | `etc`), optional `image` (put files in `public/images/portfolio/`), `links` (`[{ label, url }]`), `date` (sort key). Loaded by `src/lib/portfolio.ts`; empty categories are hidden on `/portfolio`, and items without `image` get a text tile.
+- To add a post: create `src/content/posts/ko/<id>.mdx` (required) and optionally `src/content/posts/en/<id>.mdx` with matching frontmatter.
+- To add a work project: create `src/content/work/ko/<id>.md` (required, optional `en/<id>.md`) with frontmatter `title`, `summary`, `category` (`web` | `app` | `etc`), optional `image` (put files in `public/images/work/`), `links` (`[{ label, url }]`), `date` (sort key). Loaded by `src/lib/work.ts`; empty categories are hidden on `/work` (old `/portfolio/*` URLs redirect), and items without `image` get a text tile.

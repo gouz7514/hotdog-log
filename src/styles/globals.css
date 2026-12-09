@@ -7,9 +7,8 @@
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
-  --font-mono:
-    Consolas, Monaco, Lucida Console, Liberation Mono, DejaVu Sans Mono,
-    Bitstream Vera Sans Mono, Courier New;
+  /* 코드(블록·인라인) 전용 */
+  --font-mono: D2Coding, Consolas, Monaco, monospace;
 
   --color-blue: #0064ff;
   --color-orange: #ff5b1a;
@@ -126,8 +125,17 @@
       line-height: 1.6;
     }
 
+    /* 불렛은 깊이에 따라 ● → ○ → ■ */
     ul li {
       list-style: disc;
+    }
+
+    ul ul li {
+      list-style: circle;
+    }
+
+    ul ul ul li {
+      list-style: square;
     }
 
     ol li {
@@ -226,16 +234,14 @@
       padding: 0.2rem 0.4rem;
       border-radius: 3px;
       font-size: 85%;
-      font-family:
-        'Fira Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-        monospace;
+      font-family: var(--font-mono);
     }
 
     pre {
       padding: 1rem;
       border-radius: 0.5rem;
       overflow-x: auto;
-      font-size: 0.95rem;
+      font-size: 0.875rem;
       font-family: var(--font-mono);
 
       code {
