@@ -4,6 +4,7 @@ import { PostList } from '@/components/Molecule'
 import { ShowCase } from '@/components/Organism'
 import { pageMetadata } from '@/lib/metadata'
 import { getAllPostData } from '@/lib/posts'
+import { groupPostsBySeries } from '@/lib/series'
 import { localePath, t, toLocale } from '@/lib/translations'
 import { getAllWorkItems } from '@/lib/work'
 
@@ -16,7 +17,10 @@ export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
 
 export default async function Home({ params }: PageProps<'/[locale]'>) {
   const locale = toLocale((await params).locale)
-  const recentPosts = getAllPostData(locale).slice(0, RECENT_POST_COUNT)
+  const recentPosts = groupPostsBySeries(getAllPostData(locale)).slice(
+    0,
+    RECENT_POST_COUNT,
+  )
   const works = getAllWorkItems(locale).filter(item => item.category === 'app')
 
   return (
@@ -25,7 +29,7 @@ export default async function Home({ params }: PageProps<'/[locale]'>) {
         {t(locale, 'home.intro')}
       </p>
       <h2 className="mb-4 text-[1.25rem]">{t(locale, 'home.posts')}</h2>
-      <PostList posts={recentPosts} locale={locale} />
+      <PostList items={recentPosts} locale={locale} />
       <Link
         href={localePath(locale, '/post')}
         className="block py-3 text-center underline"
