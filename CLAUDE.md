@@ -15,7 +15,7 @@ Package manager is **pnpm** (other package managers are blocked via `only-allow`
 - `pnpm lint` / `pnpm lint:fix` — ESLint (also runs on `pre-commit` via Husky)
 - `pnpm write:posts` — dev server with `next-remote-watch` on `src/content/posts`, for live-reloading while writing Markdown
 
-There is no test suite.
+- `pnpm test` — Vitest unit tests (`*.test.ts`): locale path switching (`src/lib/translations.test.ts`), proxy redirect/rewrite (`src/proxy.test.ts`), and old-URL redirects (`next.config.test.ts`). Note that prerendered pages see the **rewritten** path (`/ko/...`) from `usePathname`, which `next dev` doesn't reproduce — keep path logic in pure functions and test it.
 
 ## Architecture
 
