@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
+    "test": "vitest run",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky install",
     "write:posts": "PORT=7514 next-remote-watch src/content/posts"
@@ -63,6 +64,7 @@
     "remark-unwrap-images": "^4.0.0",
     "shiki": "^0.14.5",
     "tailwindcss": "^4.3.3",
-    "unified": "^11.0.4"
+    "unified": "^11.0.4",
+    "vitest": "^5.1.2"
   }
 }

@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 
-import { Locale, defaultLocale, localePath } from '@/lib/translations'
+import { Locale, switchLocalePath } from '@/lib/translations'
 
 interface LanguageTogglerProps {
   locale: Locale
@@ -11,11 +11,6 @@ interface LanguageTogglerProps {
 export function LanguageToggler({ locale }: LanguageTogglerProps) {
   const pathname = usePathname()
   const nextLocale = locale === 'ko' ? 'en' : 'ko'
-
-  const basePath =
-    locale === defaultLocale
-      ? pathname
-      : pathname.replace(new RegExp(`^/${locale}`), '') || '/'
 
   // proxy의 언어 자동 감지보다 사용자가 직접 고른 언어를 우선하기 위해 쿠키에 저장
   const saveLocale = () => {
@@ -26,7 +21,7 @@ export function LanguageToggler({ locale }: LanguageTogglerProps) {
   // (<Link>로 이동하면 <head>의 테마 스크립트가 클라이언트에서 다시 렌더링되며 React 경고가 발생)
   return (
     <a
-      href={localePath(nextLocale, basePath)}
+      href={switchLocalePath(pathname, nextLocale)}
       onClick={saveLocale}
       className="select-none"
     >
