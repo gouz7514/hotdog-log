@@ -63,8 +63,7 @@ npm trend 상으로 consola가 앞서지만, JSON 출력을 기본으로 하고 
 | logName | 로그명 | axios.response.error |
 | logMessage | 로그에 실을 메시지 | failed to fetch profile for user |
 | username | 인포크 username | hakjae |
-| logLevel | 로그 레벨
-(프로덕션에서는 error만 찍기) | error / info |
+| logLevel | 로그 레벨 | error / info |
 | logService | 서비스명 | business |
 | logEnvironment | 환경변수의 NODE_ENV | production |
 | logStage | 배포 환경 | production |

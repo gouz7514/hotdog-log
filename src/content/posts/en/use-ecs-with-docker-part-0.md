@@ -16,11 +16,11 @@ This post is a more detailed version of an article published on [AB-Z's medium](
 
 ### Introduction
 
-This project was conducted in the <span style="color:#ff5b1a">Inpock Link</span> service environment, one of the services provided by [AB-Z](https://www.notion.so/inpock/ABZ-8ecc728639d94704b7b25ef8e770b117).
+This project was conducted in the **Inpock Link** service environment, one of the services provided by [AB-Z](https://www.notion.so/inpock/ABZ-8ecc728639d94704b7b25ef8e770b117).
 
-<span style="color:#ff5b1a">Inpock Link</span> was created with the goal of "bridging the gap between influencers and consumers." It's a service that allows influencers to manage various links on a single page, enabling them to deliver value to their followers and consumers easily and quickly. Influencers can sign up as Inpock Link administrators and add desired links such as market, group purchase, shopping mall links, as well as CS channels and YouTube to their link pages. Visitors can easily access the links promoted by influencers.
+**Inpock Link** was created with the goal of "bridging the gap between influencers and consumers." It's a service that allows influencers to manage various links on a single page, enabling them to deliver value to their followers and consumers easily and quickly. Influencers can sign up as Inpock Link administrators and add desired links such as market, group purchase, shopping mall links, as well as CS channels and YouTube to their link pages. Visitors can easily access the links promoted by influencers.
 
-The existing <span style="color:#ff5b1a">Inpock Link</span> was built using AWS services with the server running on EB (ElasticBeanstalk) and the frontend on ECS (Elastic Container Service) for development and maintenance. This is where we faced a concern:
+The existing **Inpock Link** was built using AWS services with the server running on EB (ElasticBeanstalk) and the frontend on ECS (Elastic Container Service) for development and maintenance. This is where we faced a concern:
 
 > Can't we create a system that allows for faster server scale-out?
 

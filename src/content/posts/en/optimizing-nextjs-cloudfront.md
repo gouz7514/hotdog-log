@@ -88,7 +88,7 @@ To identify exactly which requests were causing the ELB CF cost increase, I used
 | /fonts/maruburi/MaruBuri-Regular.woff2            | 38,736   | ~12.1 GB       |
 | ... | ... | ... |
 
-I suspected font files might be the cause, but the log analysis made it crystal clear. For the font customization feature mentioned earlier, we had added font files to Next.js's public directory and were loading fonts through a `fonts.css` file, but this part wasn't optimized, so <span style="color:red"><b>*every page was requesting every font*</b></span>.
+I suspected font files might be the cause, but the log analysis made it crystal clear. For the font customization feature mentioned earlier, we had added font files to Next.js's public directory and were loading fonts through a `fonts.css` file, but this part wasn't optimized, so <b>*every page was requesting every font*</b>.
 
 ### 2.2 Action 1) - Applying Caching to CF Paths
 First, I applied path-based caching in CF. CF allows you to specify origin (S3, ELB, etc.), origin policy, and cache policy for each path, so I used this to apply a 1-year cache policy to the `/fonts/*` path.
@@ -132,7 +132,7 @@ async headers() {
 </figure>
 
 ### 2.2 Action 4) - Dynamic Font Loading
-Caching was now applied, but the fundamental problem remained: <span style="color:red"><b>*every page was still requesting every font*</b></span>.
+Caching was now applied, but the fundamental problem remained: <b>*every page was still requesting every font*</b>.
 
 To solve this, I split the existing `fonts.css` file and modified the code to load only the necessary fonts.
 **AS_IS**

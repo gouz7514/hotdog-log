@@ -10,12 +10,6 @@ export interface Post {
   date: string
 }
 
-export interface Heading {
-  level: number
-  text: string
-  id: string
-}
-
 export const portfolioCategories = ['web', 'app', 'etc'] as const
 
 export type PortfolioCategory = (typeof portfolioCategories)[number]

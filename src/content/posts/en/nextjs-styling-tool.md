@@ -13,7 +13,7 @@ While thinking about how to record it, I happened to access velog and noticed th
 
 So starting with this post, I want to record the process of completing my personal blog.
 
-This post is the first one, recording <span style="color:#ff69b4">**switching from styled-components to emotion**</span>.
+This post is the first one, recording **switching from styled-components to emotion**.
 
 💡 **Goal**
 - Learn the differences between `emotion` and `styled-components`
@@ -42,7 +42,7 @@ Following the [official website's recommendation](https://nextjs.org/docs/app/bu
 You need to add style sheets on the server side to the `_document.tsx` file. Additionally, you need to apply babel configuration to ensure styling works smoothly on the server side. (Need to confirm if this is mandatory)
 
 (In contrast, `emotion` can be used just by installing it!)
-For these reasons, I decided to switch to <span style="color:#ff69b4">**emotion**</span>!
+For these reasons, I decided to switch to **emotion**!
 
 ## `emotion` vs `styled-components`
 Since both tools are css-in-js libraries and use sass syntax, their usage methods are quite similar.

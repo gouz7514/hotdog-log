@@ -24,7 +24,7 @@ There is no test suite.
 Posts are Markdown files under `src/content/posts/{ko,en}/`, with the filename (minus `.md`) as the post `id`. Frontmatter fields (parsed by `gray-matter`): `title`, `summary`, `tags` (string array), `date` (`'YYYY-MM-DD HH:mm:ss'`, used for descending sort).
 
 - `src/lib/posts.ts` — `getAllPostData`, `getPostData`, `getAllPostTags`. The **Korean directory is the source of truth**: every `ko/*.md` defines a post; the matching `en/*.md` is used only when locale is `en` and that file exists, otherwise it falls back to Korean.
-- `src/lib/directoryToHtml.ts` — the `unified`/`remark`/`rehype` pipeline that turns a Markdown file into `{ id, contentHtml, headings, ...frontmatter }`. Headings (for the table of contents) are extracted by regex from the generated HTML, not from the AST. Code highlighting uses `rehype-pretty-code` with the `one-dark-pro` theme; external links get `target=_blank`.
+- `src/lib/directoryToHtml.ts` — the `unified`/`remark`/`rehype` pipeline that turns a Markdown file into `{ id, contentHtml, ...frontmatter }`. Headings get ids and `#` anchor links via `rehype-slug`/`rehype-autolink-headings`. Code highlighting uses `rehype-pretty-code` with the `one-dark-pro` theme; external links get `target=_blank`.
 
 Everything is statically generated at build time. `src/app/[locale]/blog/[id]/page.tsx` (URL `/blog/<id>`; old `/posts/*` URLs permanently redirect via `next.config.ts`) builds params from the Korean filenames and emits **both `ko` and `en` routes for every post** via `generateStaticParams` (`dynamicParams = false`). Avoid dynamic APIs (`cookies()`, `headers()`) in pages, or they stop being static.
 
@@ -35,14 +35,14 @@ All routes live under `src/app/[locale]/` (`ko` | `en`). Public URLs keep the ol
 ### Styling & theming
 
 - **Tailwind CSS v4** (CSS-first config, no `tailwind.config`). Tokens, base styles and custom utilities (`page-container`) live in `src/styles/globals.css` under `@theme static`.
-- `src/styles/markdown.css` styles the rendered post HTML (`.markdown-body`), since utility classes can't be applied to `dangerouslySetInnerHTML` output.
+- All styles live in the single file `src/styles/globals.css`. Heading font sizes are defined only in `@layer base`; the rendered post HTML (`.markdown-body`, used by blog posts and portfolio detail) is styled in `@layer components` of the same file (spacing/code/table, plus a smaller body `h2`; emphasis is by font weight only, no accent colors), since utility classes can't be applied to `dangerouslySetInnerHTML` output. Post paragraphs use `white-space: pre-wrap`, so a single newline in Markdown renders as a line break.
 - Dark mode: `data-theme` on `<html>`, set before paint by an inline script in `src/app/[locale]/layout.tsx` and toggled by `DarkMode`. Theme-dependent colors are CSS variables overridden under `[data-theme='dark']`; the `dark:` variant targets the same attribute. No React state or context for theme — icons use `currentColor`.
 - Metadata (canonical, hreflang, Open Graph) is built per page with `pageMetadata()` in `src/lib/metadata.ts`. `src/app/sitemap.ts` generates the sitemap.
 
 ### Components
 
 - `src/components/` follows **Atomic Design**: `Atom/`, `Molecule/`, `Organism/`, `Template/`, plus `Icon/`. Each folder re-exports through an `index.ts` barrel; import via the barrel (e.g. `@/components/Template`).
-- Components are server components by default; only interactive ones (`BackButton`, `DarkMode`, `LanguageToggler`, `LottieAnimation`) are `'use client'`. Pass `locale` down as a prop rather than reading it on the client.
+- Components are server components by default; only interactive ones (`BackButton`, `DarkMode`, `LanguageToggler`, `LottieAnimation`, `MarkdownBody` (blog post body with click-to-zoom images)) are `'use client'`. Pass `locale` down as a prop rather than reading it on the client.
 
 Path alias `@/*` → `src/*`.
 

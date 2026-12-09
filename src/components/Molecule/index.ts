@@ -1,5 +1,6 @@
 export * from './DarkMode'
 export * from './LanguageToggler'
 export * from './LoadMoreList'
+export * from './MarkdownBody'
 export * from './Modal'
 export * from './PortfolioThumbnail'

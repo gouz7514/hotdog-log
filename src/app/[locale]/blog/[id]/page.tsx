@@ -44,7 +44,6 @@ export default async function Post({
       title={post.title}
       innerHtml={post.contentHtml}
       date={post.date}
-      headings={post.headings}
     />
   )
 }

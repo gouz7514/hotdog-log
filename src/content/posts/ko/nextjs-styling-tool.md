@@ -13,7 +13,7 @@ date: '2023-11-27 23:00:00'
 
 해서 이번 포스트를 시작으로 개인 블로그를 완성해나가는 과정을 기록해가려고 한다.
 
-이번 포스팅은 그 첫번째인 <span style="color:#ff69b4"> **styled-components에서 emotion으로 갈아타기**</span>를 기록해보려고 한다.
+이번 포스팅은 그 첫번째인 **styled-components에서 emotion으로 갈아타기**를 기록해보려고 한다.
 
 💡 **목표**
 - `emotion`과 `styled-components`의 차이를 알아보자
@@ -42,7 +42,7 @@ NextJS가 서버 컴포넌트가 기반이 되면서 `styled-components`를 사�
 서버 사이드에서 스타일 시트를 `_document.tsx` 파일에 추가해줘야 한다. 추가로 babel 설정을 적용해 서버 사이드에서도 스타일링이 원활하게 동작하도록 해야 한다. (필수 적용인지는 확인이 필요하다)
 
 (이와 반대로 `emotion`은 설치만 해서 사용하면 된다!)
-이러한 이유로 <span style="color:#ff69b4">**emotion**</span>으로의 교체를 결정했다!
+이러한 이유로 **emotion**으로의 교체를 결정했다!
 
 ## `emotion` vs `styled-components`
 아무래도 두 도구 모두 같은 css-in-js 라이브러리이고 sass 문법을 사용하기 때문에 사용 방법은 거의 비슷하다.

@@ -40,7 +40,7 @@ CDK creates built stacks in AWS CloudFormation through the `cdk deploy stack-nam
 
 Unfortunately, as of now (2022.1.27), CDK doesn't fully support up to CodeDeploy, making perfect deployment using only CDK impossible. To compensate for this, we completed the CI/CD process using CDK and GitHub Actions by pushing images and simultaneously performing the CodeDeploy process through GitHub Actions.
 
-With the completion of CDK, any developer at <span style="color:#ff5b1a">Inpock Link</span> can now easily manage server images.
+With the completion of CDK, any developer at **Inpock Link** can now easily manage server images.
 
 > **Initial deployment**
 1. cdk deploy stack
