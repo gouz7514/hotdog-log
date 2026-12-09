@@ -1,6 +1,10 @@
 {
+  "home": {
+    "intro": "Trying out whatever I want to do.\nHello Real World!",
+    "posts": "Posts"
+  },
   "posts": {
-    "loadMore": "Load more"
+    "readMore": "Read more"
   },
   "portfolio": {
     "intro": "I build things worth using"

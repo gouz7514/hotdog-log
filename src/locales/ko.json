@@ -1,6 +1,10 @@
 {
+  "home": {
+    "intro": "하고 싶은 걸 마음껏 해보려해요.\nHello Real World!",
+    "posts": "글"
+  },
   "posts": {
-    "loadMore": "더 보기"
+    "readMore": "더 읽어보기"
   },
   "portfolio": {
     "intro": "쓸만한 걸 보고 만들어요"
