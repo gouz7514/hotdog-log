@@ -10,7 +10,6 @@ import { locales, toLocale } from '@/lib/translations'
 
 export const dynamicParams = false
 
-// 모든 한국어 글에 대해 ko/en 경로를 모두 생성 (영어 버전이 없으면 한국어로 대체)
 export function generateStaticParams() {
   const koDirectory = path.join(process.cwd(), 'src/content/posts/ko')
   const ids = fs
@@ -42,7 +41,6 @@ export default async function Post({
   const locale = toLocale(rawLocale)
   const post = await getPostData(id, locale)
 
-  // 최신순 목록 기준: 이전 글은 한 칸 뒤(더 오래된 글), 다음 글은 한 칸 앞
   const posts = getAllPostData(locale)
   const index = posts.findIndex(item => item.id === id)
 

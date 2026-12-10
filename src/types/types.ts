@@ -8,7 +8,6 @@ export interface Post {
   summary: string
   tags: string[]
   date: string
-  // 같은 값을 가진 글끼리 시리즈로 묶인다 (편 순서는 date 오름차순)
   series?: string
 }
 

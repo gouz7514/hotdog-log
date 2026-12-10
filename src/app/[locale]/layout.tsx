@@ -13,7 +13,6 @@ import 'd2coding/d2coding-subset.css'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import '@/styles/globals.css'
 
-// 첫 페인트 전에 테마를 정해 깜빡임을 막는다
 const setThemeMode = `
   const theme = localStorage.getItem('theme')
   const getUserTheme = () => {

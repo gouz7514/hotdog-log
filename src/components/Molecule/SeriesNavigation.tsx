@@ -5,7 +5,6 @@ import { Post } from '@/types/types'
 
 interface SeriesNavigationProps {
   name: string
-  // 1편부터 순서대로
   posts: Post[]
   currentId: string
   locale: Locale

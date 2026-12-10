@@ -32,7 +32,6 @@ export default async function Work({ params }: PageProps<'/[locale]/work'>) {
       <p className="mb-8 text-[1.1rem]">{t(locale, 'work.intro')}</p>
       {workCategories.map(category => {
         const categoryItems = items.filter(item => item.category === category)
-        // 아직 만든 게 없는 카테고리는 숨긴다
         if (categoryItems.length === 0) return null
 
         return (

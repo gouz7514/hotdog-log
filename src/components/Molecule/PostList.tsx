@@ -35,8 +35,6 @@ export function PostList({ items, locale }: PostListProps) {
           </li>
         ) : (
           <li key={item.name}>
-            {/* 시리즈는 한 줄로 접어두고 누르면 편 목록을 펼친다.
-                행 전체가 아니라 시리즈명 부분만 눌리도록 summary의 포인터 이벤트를 끈다 */}
             <details className="group">
               <summary
                 className={`${rowClassName} pointer-events-none py-2 list-none [&::-webkit-details-marker]:hidden`}

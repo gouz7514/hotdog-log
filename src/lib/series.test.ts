@@ -13,7 +13,6 @@ const post = (id: string, date: string, series?: string): Post => ({
   series,
 })
 
-// 최신순으로 정렬된 목록 (getAllPostData와 같은 순서)
 const posts = [
   post('latest', '2024-03-01'),
   post('a-2', '2024-02-02', 'A'),

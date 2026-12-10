@@ -13,7 +13,6 @@ interface PageMetadataOptions {
   description?: string
 }
 
-// 페이지별 canonical / hreflang / Open Graph 메타데이터
 export function pageMetadata({
   locale,
   path,

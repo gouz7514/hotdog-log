@@ -4,9 +4,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { ReactElement, ReactNode } from 'react'
 
 interface ModalProps {
-  // 스크린 리더용 제목. 화면에는 children이 보인다
   title: string
-  // 모달을 여는 요소. 버튼 같은 단일 요소를 넘기면 그대로 트리거가 된다
   trigger: ReactElement
   children: ReactNode
 }

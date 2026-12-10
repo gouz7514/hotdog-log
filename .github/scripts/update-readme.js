@@ -56,7 +56,6 @@ const getPostLink = id => {
 const updateReadme = () => {
   const posts = getAllPosts(postsDirectory)
 
-  // Read current README content
   let readmeContent = fs.readFileSync(readmePath, 'utf-8')
   const startIdx = readmeContent.indexOf(START_POSTS)
   const endIdx = readmeContent.indexOf(END_POSTS)
@@ -70,14 +69,12 @@ const updateReadme = () => {
 
   postsTable = `${POST_TITLE}\n${TABLE_HEADER}\n${TABLE_SEPARATOR}\n${postsTable}`
 
-  // Replace README content
   if (startIdx === -1 || endIdx === -1) {
     readmeContent += `\n\n${START_POSTS}\n${postsTable}\n${END_POSTS}`
   } else {
     readmeContent = `${readmeContent.slice(0, startIdx + START_POSTS.length)}\n${postsTable}\n${readmeContent.slice(endIdx)}`
   }
 
-  // Write new README
   fs.writeFileSync(readmePath, readmeContent)
 }
 
