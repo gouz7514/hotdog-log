@@ -2,11 +2,8 @@ import { Post } from '@/types/types'
 
 export type PostListItem =
   | { type: 'post'; post: Post }
-  // posts는 1편부터 순서대로, date는 가장 최근 편의 날짜
   | { type: 'series'; name: string; date: string; posts: Post[] }
 
-// 최신순 글 목록에서 같은 시리즈 글을 한 항목으로 접는다.
-// 시리즈는 가장 최근 편의 자리에 놓인다
 export function groupPostsBySeries(posts: Post[]) {
   const items: PostListItem[] = []
   const seriesItems = new Map<
@@ -39,7 +36,6 @@ export function groupPostsBySeries(posts: Post[]) {
   return items
 }
 
-// 글이 속한 시리즈의 전체 편 목록 (1편부터)
 export function getSeriesPosts(posts: Post[], series: string) {
   return posts
     .filter(post => post.series === series)

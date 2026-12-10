@@ -6,7 +6,6 @@ interface WorkThumbnailProps {
   className?: string
 }
 
-// 이미지가 없는 프로젝트는 터미널 느낌의 텍스트 타일로 대신한다
 export function WorkThumbnail({
   title,
   image,

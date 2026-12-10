@@ -1,6 +1,5 @@
 import { IconProps } from '@/types/types'
 
-// Threads 로고 (Simple Icons, CC0)
 export function IconThreads({ className }: IconProps) {
   return (
     <svg

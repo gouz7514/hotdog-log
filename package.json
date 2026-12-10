@@ -12,7 +12,7 @@
     "test": "vitest run",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky install",
-    "write:posts": "PORT=7514 next-remote-watch src/content/posts"
+    "write:posts": "next dev -p 7514"
   },
   "packageManager": "pnpm@10.12.1",
   "dependencies": {
@@ -53,7 +53,6 @@
     "globals": "^16.3.0",
     "husky": "^8.0.3",
     "jiti": "^2.5.1",
-    "next-remote-watch": "^2.0.0",
     "postcss": "^8.5.29",
     "prettier": "^3.3.3",
     "rehype-external-links": "^3.0.0",

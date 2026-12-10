@@ -14,7 +14,6 @@ export function getAllPostData(locale: Locale = 'ko') {
   const koDirectory = path.join(postsDirectory, 'ko')
   const enDirectory = path.join(postsDirectory, 'en')
 
-  // 한국어 디렉토리의 모든 마크다운 파일을 가져옴
   const koFileNames = fs.existsSync(koDirectory)
     ? fs.readdirSync(koDirectory).filter(fileName => fileName.endsWith('.mdx'))
     : []
@@ -26,7 +25,6 @@ export function getAllPostData(locale: Locale = 'ko') {
     const koFilePath = path.join(koDirectory, fileName)
     const enFilePath = path.join(enDirectory, fileName)
 
-    // 영어 버전이 있으면 영어 버전을, 없으면 한국어 버전을 사용
     const targetFilePath =
       locale === 'en' && fs.existsSync(enFilePath) ? enFilePath : koFilePath
 
@@ -53,7 +51,6 @@ export async function getPostData(id: string, locale: Locale = 'ko') {
 
   const enFilePath = path.join(enDirectory, `${id}.mdx`)
 
-  // 영어 버전이 있으면 영어 버전을, 없으면 한국어 버전을 사용
   const targetFilePath =
     locale === 'en' && fs.existsSync(enFilePath)
       ? enFilePath

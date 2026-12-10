@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { notFound } from 'next/navigation'
 
+import { ContentReloader } from '@/components/Atom'
 import { Footer, Header } from '@/components/Organism'
 import { GA_ID } from '@/lib/gtag'
 import { BASE_URL, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/metadata'
@@ -12,7 +13,6 @@ import 'd2coding/d2coding-subset.css'
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import '@/styles/globals.css'
 
-// 첫 페인트 전에 테마를 정해 깜빡임을 막는다
 const setThemeMode = `
   const theme = localStorage.getItem('theme')
   const getUserTheme = () => {
@@ -61,6 +61,7 @@ export default async function LocaleLayout({
         {children}
         <Footer />
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+        {process.env.NODE_ENV === 'development' && <ContentReloader />}
       </body>
     </html>
   )

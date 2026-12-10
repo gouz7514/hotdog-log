@@ -13,7 +13,7 @@ Package manager is **pnpm** (other package managers are blocked via `only-allow`
 - `pnpm dev` — run dev server on **port 7514**
 - `pnpm build` / `pnpm start` — production build / serve
 - `pnpm lint` / `pnpm lint:fix` — ESLint (also runs on `pre-commit` via Husky)
-- `pnpm write:posts` — dev server with `next-remote-watch` on `src/content/posts`, for live-reloading while writing Markdown
+- `pnpm write:posts` — same as `pnpm dev`. In dev, saving any file under `src/content` re-renders the open page without a full reload: `ContentReloader` (rendered only in development by the locale layout) listens to the dev-only SSE route `src/app/api/dev/content-reload` (404 in production), which `fs.watch`es `src/content` — content is read with `fs`, so Next's HMR doesn't see it
 
 - `pnpm test` — Vitest unit tests (`*.test.ts`): locale path switching (`src/lib/translations.test.ts`), proxy redirect/rewrite (`src/proxy.test.ts`), and old-URL redirects (`next.config.test.ts`). Note that prerendered pages see the **rewritten** path (`/ko/...`) from `usePathname`, which `next dev` doesn't reproduce — keep path logic in pure functions and test it.
 

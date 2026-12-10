@@ -9,7 +9,6 @@ interface PostNavigationProps {
   locale: Locale
 }
 
-// 이전 글(더 오래된 글)은 왼쪽, 다음 글(더 최신 글)은 오른쪽. 없는 쪽은 비워둔다
 export function PostNavigation({ prev, next, locale }: PostNavigationProps) {
   if (!prev && !next) return null
 

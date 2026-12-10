@@ -13,7 +13,6 @@ interface ZoomedImage {
   alt: string
 }
 
-// 글 본문. 본문 이미지를 클릭하면 확대·이동 가능한 이미지 뷰어로 보여준다
 export function MarkdownBody({ children }: MarkdownBodyProps) {
   const [image, setImage] = useState<ZoomedImage | null>(null)
 

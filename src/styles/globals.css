@@ -7,7 +7,6 @@
   --font-sans:
     'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
-  /* 코드(블록·인라인) 전용 */
   --font-mono: D2Coding, Consolas, Monaco, monospace;
 
   --color-blue: #0064ff;
@@ -24,7 +23,6 @@
   --color-badge-default: #33ccff;
   --color-badge-minor: #cccccc;
 
-  /* 라이트 테마 기본값. 다크 테마 값은 아래 [data-theme='dark']에서 덮어쓴다 */
   --color-background: hsl(0deg, 0%, 100%);
   --color-background-hover: hsl(0deg, 0%, 95%);
   --color-border: oklch(92.3% 0.003 48.717);
@@ -105,14 +103,12 @@
   }
 }
 
-/* md → HTML 변환 결과(dangerouslySetInnerHTML)용 스타일. 글자 크기는 h2만 본문용으로 줄이고 나머지는 위 base 값을 쓴다 */
 @layer components {
   .markdown-body {
     @media screen and (max-width: 600px) {
       font-size: 1.05rem;
     }
 
-    /* 단일 개행도 줄바꿈으로 보이도록 pre-wrap 유지, 문단 간격(1em)은 줄 간격보다 확실히 크게 */
     p {
       margin: 0.75em 0;
       white-space: pre-wrap;
@@ -125,7 +121,6 @@
       line-height: 1.6;
     }
 
-    /* 불렛은 깊이에 따라 ● → ○ → ■ */
     ul li {
       list-style: disc;
     }
@@ -142,7 +137,6 @@
       list-style: decimal;
     }
 
-    /* 강조는 색 없이 굵기로만 표현 */
     strong {
       font-weight: 700;
     }
@@ -163,7 +157,7 @@
     h5,
     h6 {
       position: relative;
-      scroll-margin-top: 80px; /* 헤더 높이 + 여유 공간 */
+      scroll-margin-top: 80px;
 
       &:hover .anchor-link {
         opacity: 1;
@@ -275,13 +269,16 @@
 
     img {
       display: block;
-      width: 100%;
       max-width: 744px;
       margin: 1.5rem auto 0;
 
       @media screen and (max-width: 600px) {
         max-width: calc(100% - 40px);
       }
+    }
+
+    img:not([width]) {
+      width: 100%;
     }
 
     figcaption {

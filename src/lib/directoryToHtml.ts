@@ -37,9 +37,8 @@ const directoryToHtml = async <T = Frontmatter>(
     .use(rehypePrettyCode as any, {
       theme: 'one-dark-pro',
     })
-    .use(rehypeSlug) // h 태그에 id 속성 추가
+    .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, {
-      // h 태그에 링크 추가
       behavior: 'append',
       properties: {
         className: ['anchor-link'],

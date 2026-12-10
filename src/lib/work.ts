@@ -12,7 +12,6 @@ const workDirectory = path.join(process.cwd(), 'src/content/work')
 const koDirectory = path.join(workDirectory, 'ko')
 const enDirectory = path.join(workDirectory, 'en')
 
-// posts와 같이 ko가 기준이고, en 파일이 있으면 en을 사용한다
 function getTargetDirectory(id: string, locale: Locale) {
   const enFilePath = path.join(enDirectory, `${id}.md`)
   return locale === 'en' && fs.existsSync(enFilePath)

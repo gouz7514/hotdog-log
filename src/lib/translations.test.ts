@@ -24,7 +24,6 @@ describe('switchLocalePath', () => {
     )
   })
 
-  // 정적 생성된 페이지에서는 usePathname이 rewrite된 내부 경로를 돌려준다
   it('내부 경로(/ko/...)가 들어와도 ko 접두사를 붙이지 않는다', () => {
     expect(switchLocalePath('/ko', 'en')).toBe('/en')
     expect(switchLocalePath('/ko/post', 'en')).toBe('/en/post')
