@@ -275,13 +275,16 @@
 
     img {
       display: block;
-      width: 100%;
       max-width: 744px;
       margin: 1.5rem auto 0;
 
       @media screen and (max-width: 600px) {
         max-width: calc(100% - 40px);
       }
+    }
+
+    img:not([width]) {
+      width: 100%;
     }
 
     figcaption {

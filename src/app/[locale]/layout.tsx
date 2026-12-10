@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { notFound } from 'next/navigation'
 
+import { ContentReloader } from '@/components/Atom'
 import { Footer, Header } from '@/components/Organism'
 import { GA_ID } from '@/lib/gtag'
 import { BASE_URL, SITE_DESCRIPTION, SITE_TITLE } from '@/lib/metadata'
@@ -61,6 +62,7 @@ export default async function LocaleLayout({
         {children}
         <Footer />
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+        {process.env.NODE_ENV === 'development' && <ContentReloader />}
       </body>
     </html>
   )
